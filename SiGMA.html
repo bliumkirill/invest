@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аналитический отчёт — АО «СиГМА» ИНН 7702336131</title>
+  <style>
+    :root {
+      --primary: #1a365d; --primary-light: #2c5282; --accent: #c9a227;
+      --bg: #f7f8fa; --card: #ffffff; --text: #1a202c; --text-muted: #4a5568;
+      --border: #e2e8f0; --success: #276749; --warning: #c05621; --danger: #9b2c2c;
+      --sidebar-w: 280px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; }
+    .sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; background: var(--primary); color: #fff; overflow-y: auto; z-index: 1000; transition: transform 0.3s ease; box-shadow: 4px 0 20px rgba(0,0,0,0.15); }
+    .sidebar-header { padding: 24px 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .sidebar-header h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.3px; line-height: 1.4; }
+    .sidebar-header .sub { font-size: 11px; opacity: 0.7; margin-top: 6px; }
+    .nav-list { list-style: none; padding: 12px 0 40px; }
+    .nav-list a { display: block; padding: 10px 20px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px; border-left: 3px solid transparent; transition: all 0.15s; }
+    .nav-list a:hover, .nav-list a.active { background: rgba(255,255,255,0.08); color: #fff; border-left-color: var(--accent); }
+    .nav-list .nav-group { padding: 14px 20px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.5; font-weight: 600; }
+    .main { margin-left: var(--sidebar-w); min-height: 100vh; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .topbar .date { font-size: 13px; color: var(--text-muted); }
+    .topbar .badge { background: var(--primary); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 4px; font-weight: 600; }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; color: var(--text); font-family: inherit; }
+    .content { max-width: 960px; margin: 0 auto; padding: 32px 28px 80px; }
+    section { margin-bottom: 48px; scroll-margin-top: 70px; }
+    .section-title { font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 8px; padding-bottom: 10px; border-bottom: 3px solid var(--accent); display: inline-block; }
+    .section-lead { color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
+    h3 { font-size: 17px; font-weight: 600; color: var(--primary-light); margin: 28px 0 12px; }
+    h4 { font-size: 15px; font-weight: 600; color: var(--primary); margin: 20px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 8px 0 16px 22px; }
+    li { margin-bottom: 5px; }
+    strong { font-weight: 600; }
+    .rating { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+    .rating.high { background: #c6f6d5; color: var(--success); }
+    .rating.mid { background: #feebc8; color: var(--warning); }
+    .rating.low { background: #fed7d7; color: var(--danger); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--card); }
+    th { background: var(--primary); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .callout { border-left: 4px solid var(--accent); background: #fffbeb; padding: 14px 18px; margin: 16px 0; border-radius: 0 6px 6px 0; font-size: 14px; }
+    .callout.blue { border-left-color: var(--primary); background: #ebf8ff; }
+    .callout.green { border-left-color: var(--success); background: #f0fff4; }
+    .callout.red { border-left-color: var(--danger); background: #fff5f5; }
+    .priority-box { display: inline-block; background: #c6f6d5; color: var(--success); font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 6px; margin-bottom: 12px; }
+    .priority-box.critical { background: #fed7d7; color: var(--danger); }
+    .priority-box.high { background: #feebc8; color: var(--warning); }
+    .tender-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 14px 0; }
+    .tender-card h4 { margin-top: 0; }
+    .meta-grid { display: grid; grid-template-columns: 180px 1fr; gap: 6px 12px; font-size: 13px; margin: 10px 0; }
+    .meta-grid .label { color: var(--text-muted); font-weight: 500; }
+    .footer-note { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); text-align: center; }
+    a { color: var(--primary-light); }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-toggle { display: inline-block; }
+      .content { padding: 24px 16px 60px; }
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+  
+    /* Floating back button */
+    .back-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background: var(--primary, #1a365d);
+      color: #fff !important;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none !important;
+      box-shadow: 0 4px 16px rgba(26, 54, 93, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      font-family: inherit;
+      line-height: 1.2;
+    }
+    .back-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26, 54, 93, 0.45);
+      background: var(--primary-light, #2c5282);
+      color: #fff !important;
+    }
+    .back-fab:active {
+      transform: translateY(0);
+    }
+    @media (max-width: 900px) {
+      .back-fab {
+        bottom: 16px;
+        right: 16px;
+        padding: 11px 16px;
+        font-size: 13px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1>Инвестиционно-коммерческий анализ<br>АО «СиГМА»</h1>
+    <div class="sub">ИНН 7702336131 · Аналитический отчёт</div>
+  </div>
+  <ul class="nav-list">
+    <li class="nav-group">Обзор</li>
+    <li><a href="#summary" class="nav-link">1. Резюме для руководителя</a></li>
+    <li><a href="#profile" class="nav-link">2. Корпоративный профиль</a></li>
+    <li><a href="#finance" class="nav-link">3. Финансовое состояние</a></li>
+    <li><a href="#group" class="nav-link">4. Структура группы</a></li>
+    <li class="nav-group">Проект</li>
+    <li><a href="#ozernovskoe" class="nav-link">5. Озерновское рудное поле</a></li>
+    <li><a href="#status" class="nav-link">6. Сверка статусов ЗИФ</a></li>
+    <li><a href="#tech" class="nav-link">7. Технологическая карта</a></li>
+    <li><a href="#tenders" class="nav-link">8. Тендеры</a></li>
+    <li class="nav-group">Вход и план</li>
+    <li><a href="#contacts" class="nav-link">9. Контакты и решения</a></li>
+    <li><a href="#risks" class="nav-link">10. Риски</a></li>
+    <li><a href="#plan" class="nav-link">11. План действий</a></li>
+  </ul>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Меню</button>
+    <div class="date">Актуальность данных: 13 июля 2026 г.</div>
+    <span class="badge">Технохим · коммерческий фокус</span>
+  </div>
+
+  <div class="content">
+
+    <section id="header" style="margin-bottom:36px;">
+      <p style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Инвестиционно-коммерческий анализ</p>
+      <h1 style="font-size:28px;color:var(--primary);line-height:1.3;margin-bottom:12px;">АО «СиГМА»<br><span style="font-size:18px;font-weight:500;color:var(--text-muted);">АО «Сибирский горно-металлургический альянс» · ИНН 7702336131</span></h1>
+      <p style="font-size:15px;color:var(--text-muted);max-width:720px;">Заказчик Озерновского проекта: корпоративный, финансовый, проектный и тендерный анализ. Цель — выявить структуру принятия решений, инвестиционные проекты, закупочные контуры и точки входа для компании «Технохим».</p>
+      <div class="callout blue" style="margin-top:18px;">
+        <strong>Уровень достоверности.</strong> Факты разделены на официально подтверждённые, сведения публичных реестров и аналитические выводы. Информация о текущем назначении ЕМС и стадии сбора исходных данных/изысканий принята из задания пользователя и отдельно маркирована в тексте.
+      </div>
+    </section>
+
+    <!-- 1. РЕЗЮМЕ -->
+    <section id="summary">
+      <h2 class="section-title">1. Резюме для руководителя</h2>
+      <p class="section-lead">Главный коммерческий вывод и ключевые параметры объекта</p>
+
+      <div class="priority-box">КОММЕРЧЕСКИЙ ПРИОРИТЕТ A — текущая закупочная возможность · активные тендеры ЗИФ-3</div>
+
+      <div class="callout">
+        <strong>Главный коммерческий вывод.</strong> АО «СиГМА» — действующий и финансово устойчивый золотодобывающий заказчик, который одновременно эксплуатирует существующие мощности и комплектует новую фабричную очередь. Для «Технохима» это не перспективный объект «на будущее», а текущая закупочная возможность: на 13 июля 2026 года активны тендеры на насосы и ёмкостное оборудование ЗИФ-3.
+      </div>
+
+      <h3>Ключевые выводы</h3>
+      <ul>
+        <li>АО «СиГМА» зарегистрировано в 2002 году, возглавляется Иваном Владимировичем Дроздовым с 3 июня 2025 года. За 2025 год выручка составила <strong>13,43 млрд руб.</strong>, чистая прибыль — <strong>3,05 млрд руб.</strong></li>
+        <li>Компания входит в группу «Золотой Актив» с 2023 года. Структура закупок двухуровневая: АО «СиГМА» обычно указано заказчиком, а ООО «Озерновский ГМК» — организатором процедур.</li>
+        <li>Публичная история ЗИФ-2 (600 тыс. т/год) не описывает весь текущий инвестконтур. Закупки 2026 года прямо содержат обозначение «ЗИФ-3» и проектную производительность <strong>1,5 млн т руды в год</strong>.</li>
+        <li>По данным пользователя, ЕМС уже приступило к новому заданию и выполняет сбор исходных данных и изыскания. При этом официальный сайт ЕМС помечает прежнюю ПД по ОГР, ЗИФ-2 и складу кека как выполненную. Наиболее вероятно, речь идёт о новом или корректируемом пакете документации, а не о старте всей программы с нуля. Это аналитический вывод, который нужно подтвердить шифром проекта.</li>
+        <li><strong>Наибольший интерес для «Технохима»:</strong> ёмкостное оборудование, пресс-фильтры, гидроциклоны, контактные чаны и мешалки, реагентные узлы, насосные блоки, водооборот и хвостовое хозяйство.</li>
+      </ul>
+    </section>
+
+    <!-- 2. КОРПОРАТИВНЫЙ ПРОФИЛЬ -->
+    <section id="profile">
+      <h2 class="section-title">2. Корпоративный профиль</h2>
+      <p class="section-lead">Реквизиты, руководство, лицензии и операционная структура</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Параметр</th><th>Сведения</th></tr></thead>
+          <tbody>
+            <tr><td>Полное наименование</td><td>Акционерное общество «Сибирский горно-металлургический альянс»</td></tr>
+            <tr><td>Сокращённое наименование</td><td>АО «СиГМА»</td></tr>
+            <tr><td>ИНН / КПП</td><td>7702336131 / 410101001</td></tr>
+            <tr><td>ОГРН</td><td>1027702005760</td></tr>
+            <tr><td>Дата регистрации</td><td>1 октября 2002 года</td></tr>
+            <tr><td>Генеральный директор</td><td>Иван Владимирович Дроздов, с 3 июня 2025 года</td></tr>
+            <tr><td>Юридический адрес</td><td>683001, Камчатский край, Петропавловск-Камчатский, ул. Красинцев, д. 1А, помещение 21</td></tr>
+            <tr><td>Уставный капитал</td><td>19 140 825 руб.</td></tr>
+            <tr><td>Основной профиль</td><td>Геологическое изучение, разведка, добыча и переработка золоторудного сырья Озерновского рудного поля</td></tr>
+            <tr><td>Лицензии</td><td>Публичные агрегаторы указывают восемь лицензий; ключевая лицензия на Озерновское рудное поле ранее указывалась со сроком до 1 июля 2030 года</td></tr>
+            <tr><td>Группа</td><td>С 2023 года — группа компаний «Золотой Актив»</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.1. Дочерняя и операционная структура</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Организация</th><th>Роль</th><th>Руководитель / контроль</th><th>Практическое значение</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>АО «СиГМА»</td>
+              <td>Недропользователь, инвестор, конечный заказчик</td>
+              <td>Иван Дроздов</td>
+              <td>Утверждает инвестиции, технические решения и закупочную политику</td>
+            </tr>
+            <tr>
+              <td>ООО «Озерновский ГМК»</td>
+              <td>Операционный и закупочный контур</td>
+              <td>Андрей Викторович Проценко; 100% принадлежит АО «СиГМА» по открытым данным</td>
+              <td>Организатор тендеров, рабочий контакт снабжения и эксплуатации</td>
+            </tr>
+            <tr>
+              <td>ООО «ЕМС»</td>
+              <td>Генпроектировщик / проектный институт</td>
+              <td>Артём Романченко</td>
+              <td>Формирует проектные решения, перечни оборудования и спецификации</td>
+            </tr>
+            <tr>
+              <td>ГК «Золотой Актив»</td>
+              <td>Корпоративный центр</td>
+              <td>Андрей Колесников</td>
+              <td>Стратегический контроль и групповая координация</td>
+            </tr>
+            <tr>
+              <td>КРДВ / ТОР «Камчатка»</td>
+              <td>Институт развития</td>
+              <td>Региональный проектный контур</td>
+              <td>Льготы и сопровождение инвестиционного проекта</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. ФИНАНСЫ -->
+    <section id="finance">
+      <h2 class="section-title">3. Финансовое состояние и динамика</h2>
+      <p class="section-lead">Выручка, прибыль, активы и оценка устойчивости</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Показатель</th><th>2023</th><th>2024</th><th>2025</th><th>Комментарий</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Выручка, млрд руб.</td>
+              <td>6,27</td>
+              <td>9,52</td>
+              <td><strong>13,43</strong></td>
+              <td>Рост 2025/2024 примерно 41%; масштаб позволяет финансировать капвложения</td>
+            </tr>
+            <tr>
+              <td>Чистая прибыль, млрд руб.</td>
+              <td>около 0,33*</td>
+              <td>3,44</td>
+              <td><strong>3,05</strong></td>
+              <td>2024 был пиковым по рентабельности; в 2025 прибыль сохранилась высокой</td>
+            </tr>
+            <tr>
+              <td>Валовая прибыль, млрд руб.</td>
+              <td>2,30</td>
+              <td>5,08</td>
+              <td>7,49</td>
+              <td>Рост подтверждает сильную операционную маржу</td>
+            </tr>
+            <tr>
+              <td>Чистые активы / капитал, млрд руб.</td>
+              <td>—</td>
+              <td>16,60</td>
+              <td>19,7**</td>
+              <td>Положительный запас капитала</td>
+            </tr>
+            <tr>
+              <td>Основные средства, млрд руб.</td>
+              <td>—</td>
+              <td>—</td>
+              <td>15,8**</td>
+              <td>Высокая капиталоёмкость действующего предприятия</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);">* оценка восстановлена из публичного сообщения о росте прибыли в 10,5 раза; использовать только как ориентир. ** Данные публичного реестрового агрегатора; для кредитного решения нужна бухгалтерская отчётность.</p>
+
+      <div class="callout green">
+        <strong>Оценка финансовой устойчивости.</strong> Высокая выручка и прибыль снижают риск отсутствия финансирования текущих закупок, но не отменяют проектные и логистические риски. Условия ряда тендеров указывают предпочтение 100% постоплаты, поэтому поставщику необходим запас оборотного капитала или банковское финансирование.
+      </div>
+    </section>
+
+    <!-- 4. СТРУКТУРА ГРУППЫ -->
+    <section id="group">
+      <h2 class="section-title">4. Структура группы и участники проекта</h2>
+      <p class="section-lead">Роли, контакты и что согласовывать с каждым участником</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Участник</th><th>Подтверждённая роль</th><th>Контакт / канал</th><th>Что согласовывать</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>ГК «Золотой Актив»</td>
+              <td>Владелец/групповой центр по публичным источникам</td>
+              <td>+7 (495) 727-42-80; GK-Zolotoi-Aktiv@taisu.ru; ОМТО доб. 30374</td>
+              <td>Стратегический допуск поставщика, групповая квалификация</td>
+            </tr>
+            <tr>
+              <td>АО «СиГМА»</td>
+              <td>Заказчик и недропользователь</td>
+              <td>+7 (812) 407-88-53; +7 (4152) 23-75-59; office@sigmaoao.ru; info@geosigma.ru</td>
+              <td>Бюджет, конечные требования, выбор поставщика</td>
+            </tr>
+            <tr>
+              <td>ООО «Озерновский ГМК»</td>
+              <td>Организатор закупок</td>
+              <td>+7 (4152) 23-75-59; info-pk@geosigma.ru; профиль и процедуры B2B-Center</td>
+              <td>Тендерная документация, сроки, коммерческие вопросы</td>
+            </tr>
+            <tr>
+              <td>ООО «ЕМС»</td>
+              <td>Проектировщик</td>
+              <td>+7 (812) 332-29-00; info@emc-mining.ru; профильные контакты ГИП — в разделе 9</td>
+              <td>Опросные листы, компоновка, техтребования, аналоги</td>
+            </tr>
+            <tr>
+              <td>Ростехнадзор</td>
+              <td>Надзор и допуск энергообъектов</td>
+              <td>Официальные публикации</td>
+              <td>Соответствие ПД и требованиям промышленной безопасности</td>
+            </tr>
+            <tr>
+              <td>Росприроднадзор</td>
+              <td>Экологический строительный надзор</td>
+              <td>Официальные публикации</td>
+              <td>Соответствие экологической экспертизе и проектной документации</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. ОЗЕРНОВСКОЕ -->
+    <section id="ozernovskoe">
+      <h2 class="section-title">5. Озерновское рудное поле: развитие проекта</h2>
+      <p class="section-lead">Хронология событий, масштабы и ключевые вехи</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Период</th><th>Событие</th><th>Масштаб / значение</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>2020</td>
+              <td>ГКЗ утвердила запасы Озерновского месторождения</td>
+              <td>11,3 млн т руды, 42 т золота и 49,5 т серебра по отраслевым публикациям</td>
+            </tr>
+            <tr>
+              <td>2021</td>
+              <td>Запуск первой очереди ЗИФ</td>
+              <td>Опытно-промышленная мощность порядка 120–140 тыс. т/год</td>
+            </tr>
+            <tr>
+              <td>2023</td>
+              <td>Переход АО «СиГМА» в группу «Золотой Актив»</td>
+              <td>Смена собственника и новый инвестиционный цикл</td>
+            </tr>
+            <tr>
+              <td>2024</td>
+              <td>КРДВ сообщила о проектировании ГМК 600 тыс. т/год</td>
+              <td>К тому моменту вложено более 10,5 млрд руб., создано 575 рабочих мест</td>
+            </tr>
+            <tr>
+              <td>2024–2025</td>
+              <td>Тендеры на проектирование, монтаж и оборудование ЗИФ-2</td>
+              <td>Мельничный, воздушный, трубопроводный и арматурный контуры</td>
+            </tr>
+            <tr>
+              <td>Ноябрь 2025</td>
+              <td>Плановый запуск ЗИФ-2 в публичных сообщениях</td>
+              <td>Суммарная мощность предприятия до 780 тыс. т/год, производство около 3,5 т золота/год</td>
+            </tr>
+            <tr>
+              <td>Март 2026</td>
+              <td>Допуск ДЭС для ЗИФ-2</td>
+              <td>Подтверждение высокой готовности инфраструктуры второй фабрики</td>
+            </tr>
+            <tr>
+              <td>Март–июль 2026</td>
+              <td>Закупки ЗИФ-3</td>
+              <td>Фабрика до 1,5 млн т/год: мельница, пресс-фильтры, насосы, ёмкости, ГПМ</td>
+            </tr>
+            <tr>
+              <td>Июль 2026</td>
+              <td>Корректировка ПД по БАМ и Хомут</td>
+              <td>Отдельная проектная линия освоения участков рудного поля</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. СВЕРКА СТАТУСОВ -->
+    <section id="status">
+      <h2 class="section-title">6. Сверка статусов ЗИФ-2, ЗИФ-3 и текущего задания ЕМС</h2>
+      <p class="section-lead">Почему источники выглядят противоречиво и рабочая гипотеза</p>
+
+      <div class="callout red">
+        <strong>Почему источники выглядят противоречиво.</strong> Декабрьская публикация пользователя описывает ГМК/ЗИФ-2 мощностью 600 тыс. т/год и строительство в 2026 году. Однако в марте–июле 2026 года закупки уже относятся к «ЗИФ-3» производительностью 1,5 млн т/год. Одновременно пользователь сообщает о начале новой проектной стадии ЕМС. Следовательно, Озерновское развивается несколькими пакетами/очередями; нельзя сводить их к одному объекту.
+      </div>
+
+      <h3>6.1. Рабочая гипотеза по текущему статусу</h3>
+      <ul>
+        <li>Прежнее задание ЕМС по ПД открытых горных работ, ЗИФ-2 и складу кека официально обозначено как выполненное.</li>
+        <li>Текущее задание ЕМС, по данным пользователя, находится на этапе сбора исходных данных и изысканий. Вероятные варианты: ЗИФ-3; развитие участков БАМ и Хомут; расширение карьера и инфраструктуры; корректировка ранее выпущенной ПД; новая рабочая документация.</li>
+        <li>Закупка 2024 года по ЗИФ-2 уже содержала ссылку на «ПД ЕМС», что подтверждает фактическую роль института в проекте.</li>
+        <li>До начала адресной продажи необходимо получить точное наименование и шифр текущего проекта, границы проектирования, стадию П/РД, ведомость объектов и матрицу ответственности за подбор оборудования.</li>
+      </ul>
+
+      <h3>6.2. Что запросить у заказчика/ЕМС</h3>
+      <ul>
+        <li>Титул и шифр объекта; является ли это ЗИФ-3, БАМ/Хомут или отдельный инфраструктурный пакет.</li>
+        <li>Проектная производительность и расчётный режим работы; характеристика руды и технологический регламент.</li>
+        <li>Перечень зданий и сооружений, технологических участков и границы генпроектировщика.</li>
+        <li>Срок выдачи исходных данных на закупку оборудования, стадия выпуска опросных листов и дата заморозки спецификаций.</li>
+        <li>Перечень оборудования, по которому допускаются vendor data и альтернативные решения.</li>
+        <li>Требования к материалам, антикоррозионной защите, футеровке, сейсмике, климатическому исполнению и транспортным габаритам.</li>
+      </ul>
+    </section>
+
+    <!-- 7. ТЕХНОЛОГИЧЕСКАЯ КАРТА -->
+    <section id="tech">
+      <h2 class="section-title">7. Технологическая карта и оборудование</h2>
+      <p class="section-lead">Переделы, публичные признаки и возможные позиции «Технохима»</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Передел / участок</th><th>Публичные признаки</th><th>Возможные позиции «Технохима»</th><th>Уровень уверенности</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Дробление и измельчение</td>
+              <td>Мельницы МПСИ, пластинчатый питатель, дробильное оборудование</td>
+              <td>Пульповые ёмкости, сепараторы, вспомогательные аппараты, металлоконструкции</td>
+              <td><span class="rating high">Высокий</span> по факту закупок</td>
+            </tr>
+            <tr>
+              <td>Классификация</td>
+              <td>ЗИП гидроциклонов WERMAX</td>
+              <td>Гидроциклоны/мультигидроциклоны, коллекторы, футеровка</td>
+              <td><span class="rating high">Высокий</span></td>
+            </tr>
+            <tr>
+              <td>Сгущение/фильтрация</td>
+              <td>Пресс-фильтры 2000×2000; ЗИП XAZFQ; склад кека</td>
+              <td>Комплектные пресс-фильтры, фильтроэлементы, гидростанции, ёмкости фильтрата</td>
+              <td><span class="rating high">Высокий</span></td>
+            </tr>
+            <tr>
+              <td>Сорбция/контактные процессы</td>
+              <td>Контактные чаны КЧТ-15, КЧР-15</td>
+              <td>Чаны, мешалки, приводы, валы, уплотнения, реакторное оборудование</td>
+              <td><span class="rating high">Высокий</span> по существующему оборудованию</td>
+            </tr>
+            <tr>
+              <td>Реагентное хозяйство</td>
+              <td>Химические реагенты и фабричный цикл</td>
+              <td>Ёмкости хранения/приготовления, дозирование, мешалки, модульные установки</td>
+              <td><span class="rating mid">Средне-высокий</span>; точный реагентный режим требует ТР</td>
+            </tr>
+            <tr>
+              <td>Насосное хозяйство</td>
+              <td>Активный тендер «Насосы ЗИФ-3»</td>
+              <td>Насосные блоки, ресиверы, ёмкости, резервирование, обвязка</td>
+              <td><span class="rating high">Высокий</span></td>
+            </tr>
+            <tr>
+              <td>Водооборот и хвосты</td>
+              <td>Склад кека, водоснабжение, скважинные насосы</td>
+              <td>Осветление, фильтрация, ёмкости, насосные и модульные станции</td>
+              <td><span class="rating high">Высокий</span></td>
+            </tr>
+            <tr>
+              <td>Воздухоснабжение</td>
+              <td>Монтаж инструментального воздуха ЗИФ-2</td>
+              <td>Воздухосборники, сепараторы, охладители, фильтрация, модульные станции</td>
+              <td><span class="rating high">Высокий</span></td>
+            </tr>
+            <tr>
+              <td>Энергетика/ДЭС</td>
+              <td>ДЭС введена для ЗИФ-2</td>
+              <td>Теплообменники, сепарация топлива/масла, ёмкости, вспомогательные блоки</td>
+              <td><span class="rating mid">Средний</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. ТЕНДЕРЫ -->
+    <section id="tenders">
+      <h2 class="section-title">8. Тендеры с прямыми ссылками</h2>
+      <p class="section-lead">Активные и архивные процедуры по ЗИФ-2, ЗИФ-3, БАМ и Хомут</p>
+
+      <div class="callout critical" style="border-left-color:var(--danger);background:#fff5f5;">
+        <strong>Срочная возможность.</strong> Тендер №4516819 на ёмкостное оборудование ЗИФ-3 закрывается <strong>15 июля 2026 года в 00:00</strong>. Даже если участие в текущем цикле невозможно, документация критически важна для понимания состава ЗИФ-3 и последующих повторных/дополнительных лотов.
+      </div>
+
+      <!-- 8.1 -->
+      <div class="tender-card">
+        <h4>8.1. СГ-075 Ёмкостное оборудование ЗИФ-3</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div><span class="rating high">Активен</span></div>
+          <div class="label">Срок подачи</div><div>15.07.2026, 00:00</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>АО «СиГМА»</div>
+          <div class="label">Приоритет</div><div><span class="priority-box critical" style="margin:0;">Критический</span></div>
+          <div class="label">Связь с проектом</div><div>Прямой лот новой фабрики ЗИФ-3</div>
+        </div>
+        <p>Закупается единый лот ёмкостного оборудования. Разрешены альтернативные заявки, документация обязательна, условия поставки включают доставку. Публичная карточка не раскрывает спецификацию без регистрации.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Немедленно скачать ТЗ и ведомость позиций.</li>
+          <li>Проверить материалы, объёмы, наличие мешалок/футеровки, комплектность КИПиА и обвязки.</li>
+          <li>Подготовить альтернативу с укрупнённой заводской готовностью и логистикой до Камчатки.</li>
+        </ul>
+      </div>
+
+      <!-- 8.2 -->
+      <div class="tender-card">
+        <h4>8.2. СГ-074 Насосы ЗИФ-3</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div><span class="rating high">Активен</span></div>
+          <div class="label">Срок подачи</div><div>15.07.2026, 00:00</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>АО «СиГМА»</div>
+          <div class="label">Приоритет</div><div><span class="priority-box high" style="margin:0;">Высокий</span></div>
+          <div class="label">Связь с проектом</div><div>Комплектование насосного хозяйства ЗИФ-3</div>
+        </div>
+        <p>Лот подтверждает активную комплектацию новой фабрики. Для «Технохима» прямой интерес зависит от продуктовой линейки, но насосные данные раскрывают среды, расходы и напоры смежного оборудования.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Запросить спецификацию и определить технологические контуры.</li>
+          <li>Использовать данные для расчёта ёмкостей, гидроциклонов, фильтрации и модульных блоков.</li>
+        </ul>
+      </div>
+
+      <!-- 8.3 -->
+      <div class="tender-card">
+        <h4>8.3. СГ-076 ГПМ ЗИФ-3</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div><span class="rating high">Активен</span></div>
+          <div class="label">Срок подачи</div><div>15.07.2026, 00:00</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>АО «СиГМА»</div>
+          <div class="label">Приоритет</div><div>Разведывательный</div>
+          <div class="label">Связь с проектом</div><div>Инфраструктурный лот ЗИФ-3</div>
+        </div>
+        <p>Грузоподъёмные механизмы не являются основной номенклатурой «Технохима», но лот помогает определить компоновку и ремонтные зоны фабрики.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Получить ТЗ для косвенного понимания массы узлов и ремонтных проёмов.</li>
+          <li>Не тратить основной ресурс продаж, если нет партнёрской компетенции по ГПМ.</li>
+        </ul>
+      </div>
+
+      <!-- 8.4 -->
+      <div class="tender-card">
+        <h4>8.4. Корректировка ПД: участки БАМ и Хомут, №4520207</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div><span class="rating high">Активен</span></div>
+          <div class="label">Срок подачи</div><div>17.07.2026, 12:00</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>АО «СиГМА»</div>
+          <div class="label">Приоритет</div><div><span class="priority-box high" style="margin:0;">Высокий стратегический</span></div>
+          <div class="label">Связь с проектом</div><div>Ранняя проектная стадия отдельного участка Озерновского поля</div>
+        </div>
+        <p>Корректировка ПД по опытно-промышленной добыче и переработке руды участков БАМ и Хомут. Процедура важна как сигнал новой сырьевой базы и будущей потребности в оборудовании.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Установить, кто выиграет проектирование и будет формировать спецификации.</li>
+          <li>Предложить проектировщику vendor data по модульным и технологическим узлам.</li>
+        </ul>
+      </div>
+
+      <!-- 8.5 -->
+      <div class="tender-card">
+        <h4>8.5. Корректировка ПД: участки БАМ и Хомут, №4520210</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div><span class="rating high">Активен</span></div>
+          <div class="label">Срок подачи</div><div>17.07.2026, 12:00</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>АО «СиГМА»</div>
+          <div class="label">Приоритет</div><div>Средне-высокий</div>
+          <div class="label">Связь с проектом</div><div>Дублирующая/параллельная процедура по тому же объекту</div>
+        </div>
+        <p>Вторая активная карточка с тем же предметом. Вероятны разные пакеты, повторное размещение или техническое разделение; это необходимо уточнить у организатора.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Сравнить вложения обеих процедур после регистрации.</li>
+          <li>Не считать их автоматически двумя независимыми проектами.</li>
+        </ul>
+      </div>
+
+      <!-- 8.6 -->
+      <div class="tender-card">
+        <h4>8.6. Комплектная поставка камерных/мембранных пресс-фильтров 2000×2000, ЗИФ-3</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div>Архив</div>
+          <div class="label">Срок подачи</div><div>31.03.2026</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>АО «СиГМА»</div>
+          <div class="label">Приоритет</div><div><span class="priority-box critical" style="margin:0;">Критический для последующих продаж</span></div>
+          <div class="label">Связь с проектом</div><div>Ключевое оборудование ЗИФ-3; производительность фабрики в карточке — 1,5 млн т/год</div>
+        </div>
+        <p>Процедура получила 10 заявок. Это прямое подтверждение применения крупных пресс-фильтров и обезвоживания кека.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Запросить итоги и выбранного поставщика.</li>
+          <li>Предложить ЗИП, фильтровальные ткани/плиты, гидростанции и сервис.</li>
+          <li>Проверить, будут ли дополнительные линии/резервные фильтры.</li>
+        </ul>
+      </div>
+
+      <!-- 8.7 -->
+      <div class="tender-card">
+        <h4>8.7. Мельница МПСИ 7000×2800, ЗИФ-3</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div>Архив</div>
+          <div class="label">Срок подачи</div><div>31.03.2026</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>АО «СиГМА»</div>
+          <div class="label">Приоритет</div><div>Высокий разведывательный</div>
+          <div class="label">Связь с проектом</div><div>Основное измельчительное оборудование ЗИФ-3</div>
+        </div>
+        <p>Карточка также указывает проектную производительность 1,5 млн т/год. Лот не прямой для «Технохима», но задаёт пульповые потоки и нагрузку на классификацию/фильтрацию.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Получить расчётную производительность и циркулирующую нагрузку через проектировщика.</li>
+          <li>Предложить гидроциклонный и пульповый контур как смежное решение.</li>
+        </ul>
+      </div>
+
+      <!-- 8.8 -->
+      <div class="tender-card">
+        <h4>8.8. Проектирование строительства ЗИФ-2 600 тыс. т/год, №3741493</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div>Архив, процедура отменена</div>
+          <div class="label">Срок подачи</div><div>Публикация 26.07.2024; отменена 14.03.2025</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>АО «СиГМА»</div>
+          <div class="label">Приоритет</div><div>Высокий аналитический</div>
+          <div class="label">Связь с проектом</div><div>Историческая проектная закупка; в карточке была ссылка на документацию ПД ЕМС</div>
+        </div>
+        <p>Карточка подтверждает участие ЕМС в проектной документации ЗИФ-2. Отмена процедуры не означает отмену проекта: последующие закупки и ввод ДЭС подтверждают продолжение реализации.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Использовать как доказательство связи ЕМС с объектом.</li>
+          <li>Не делать вывод о текущем статусе только по отмене старой процедуры.</li>
+        </ul>
+      </div>
+
+      <!-- 8.9 -->
+      <div class="tender-card">
+        <h4>8.9. Монтаж инструментального воздуха ЗИФ-2, №4006441</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div>Архив, отменён</div>
+          <div class="label">Срок подачи</div><div>18.04.2025</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>ООО «Прайм-Логистик»</div>
+          <div class="label">Приоритет</div><div>Средний</div>
+          <div class="label">Связь с проектом</div><div>Инфраструктура фабрики; отдельный организатор/заказчик показывает сложный контур комплектации</div>
+        </div>
+        <p>Лот свидетельствует о наличии отдельной системы инструментального воздуха. Для «Технохима» интересны аппараты и модульные узлы, даже если монтаж выполняет другой подрядчик.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Идентифицировать поставщика компрессорного оборудования и проектный раздел.</li>
+          <li>Предлагать воздухосборники, сепарацию, охлаждение и фильтрацию.</li>
+        </ul>
+      </div>
+
+      <!-- 8.10 -->
+      <div class="tender-card">
+        <h4>8.10. Гофрированный трубопровод ЗИФ-2, №4052484</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div>Архив</div>
+          <div class="label">Срок подачи</div><div>02.06.2025</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>АО «СиГМА»</div>
+          <div class="label">Приоритет</div><div>Средний разведывательный</div>
+          <div class="label">Связь с проектом</div><div>Прямой фабричный лот</div>
+        </div>
+        <p>Технологический трубопровод подтверждает активную стройку и номера внутренних позиций.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Использовать внутренние коды СГ-242-25 и 305/306 в поиске связанных закупок.</li>
+        </ul>
+      </div>
+
+      <!-- 8.11 -->
+      <div class="tender-card">
+        <h4>8.11. Шиберные задвижки ЗИФ, №4052493</h4>
+        <div class="meta-grid">
+          <div class="label">Статус</div><div>Архив</div>
+          <div class="label">Срок подачи</div><div>02.06.2025</div>
+          <div class="label">Организатор</div><div>ООО «Озерновский ГМК»</div>
+          <div class="label">Заказчик</div><div>АО «СиГМА»</div>
+          <div class="label">Приоритет</div><div>Средний</div>
+          <div class="label">Связь с проектом</div><div>Арматура пульповых/сыпучих потоков ЗИФ</div>
+        </div>
+        <p>Показывает применение шиберной арматуры и внутреннюю маркировку позиций.</p>
+        <p><strong>Рекомендуемые действия:</strong></p>
+        <ul>
+          <li>Сопоставить диаметры/материалы с предлагаемыми ёмкостями и гидроциклонными блоками.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. КОНТАКТЫ -->
+    <section id="contacts">
+      <h2 class="section-title">9. Контакты и маршрут принятия решений</h2>
+      <p class="section-lead">Адреса, телефоны, email и оптимальный порядок обращения</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Параметр</th><th>Сведения</th></tr></thead>
+          <tbody>
+            <tr><td>Генеральный директор АО «СиГМА»</td><td>Иван Владимирович Дроздов, с 3 июня 2025 года</td></tr>
+            <tr><td>Юридический адрес АО «СиГМА»</td><td>683001, Камчатский край, Петропавловск-Камчатский, ул. Красинцев, д. 1А, помещение 21</td></tr>
+            <tr><td>Публично использовавшийся офис</td><td>Петропавловск-Камчатский, ул. Мишенная, д. 106, офис 10. Адрес встречается в публичном профиле компании; для официальной корреспонденции приоритетен юридический адрес</td></tr>
+            <tr><td>Проектная/логистическая точка</td><td>684014, Камчатский край, Елизовский район, пос. Нагорный, ул. Шоссейная, д. 64 — адрес поставки в актуальных закупках ЗИФ-3</td></tr>
+            <tr><td>Основные телефоны АО «СиГМА»</td><td>+7 (812) 407-88-53; +7 (4152) 23-75-59; +7 (495) 748-06-51</td></tr>
+            <tr><td>Дополнительный публичный телефон</td><td>+7 (812) 407-55-83 — встречается в открытых справочниках; актуальность и назначение следует подтвердить</td></tr>
+            <tr><td>Общие email АО «СиГМА»</td><td>office@sigmaoao.ru; info@geosigma.ru</td></tr>
+            <tr><td>Сайт</td><td>geosigmagold.com; в старых справочниках также встречается домен sigmaoao.ru</td></tr>
+            <tr><td>Исторические московские линии</td><td>+7 (495) 748-06-69 — бухгалтерия; +7 (495) 748-06-58 — дополнительная линия/факс по старому справочнику. Использовать только после проверки</td></tr>
+            <tr><td>ООО «Озерновский ГМК»: руководитель</td><td>Андрей Викторович Проценко, генеральный директор с 1 августа 2025 года</td></tr>
+            <tr><td>ООО «Озерновский ГМК»: адрес</td><td>683016, Камчатский край, Петропавловск-Камчатский, ул. Мишенная, д. 106, кв. 225</td></tr>
+            <tr><td>ООО «Озерновский ГМК»: телефоны</td><td>+7 (812) 407-88-53; +7 (4152) 23-75-59; факс в публичном реестре СРО указывался как (4152) 23-75-59</td></tr>
+            <tr><td>ООО «Озерновский ГМК»: email</td><td>info-pk@geosigma.ru; tubasheva@geosigma.ru. Второй адрес публиковался как кадровый/операционный контакт и требует проверки актуальности</td></tr>
+            <tr><td>Закупки</td><td>ООО «Озерновский ГМК» на B2B-Center: <a href="https://www.b2b-center.ru/companies/tendery-ooo-ozernovskii-gmk/" target="_blank" rel="noopener">https://www.b2b-center.ru/companies/tendery-ooo-ozernovskii-gmk/</a>. Вопросы по конкретному лоту предпочтительно задавать через карточку процедуры</td></tr>
+            <tr><td>Поддержка B2B-Center</td><td>+7 (495) 532-85-19; 8 (800) 555-85-19 — техническая поддержка площадки</td></tr>
+            <tr><td>ГК «Золотой Актив»</td><td>+7 (495) 727-42-80; +7 (499) 968-98-30; GK-Zolotoi-Aktiv@taisu.ru; ОМТО: доб. 30374, romanec@taisu.ru — с проверкой актуальности</td></tr>
+            <tr><td>Генпроектировщик ЕМС</td><td>+7 (812) 332-29-00; info@emc-mining.ru; emc-mining.ru; БЦ «Сенатор», 18-я линия В.О., д. 29, корпус А, офис 201, Санкт-Петербург</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout blue">
+        <strong>Рекомендуемый порядок обращения.</strong> Технический пакет направлять одновременно в ЕМС и АО «СиГМА»; коммерческую процедуру и документацию вести через ООО «Озерновский ГМК»/B2B-Center. Исторические и кадровые контакты использовать только как резервный маршрут.
+      </div>
+
+      <h3>9.1. Оптимальный маршрут</h3>
+      <ul>
+        <li><strong>Технический вход:</strong> ЕМС — главный технолог/ГИП/отдел обогащения → перечень проектируемых позиций и vendor data.</li>
+        <li><strong>Коммерческий вход:</strong> АО «СиГМА» → закупки/капстроительство → включение в пул и понимание бюджета.</li>
+        <li><strong>Процедурный вход:</strong> ООО «Озерновский ГМК» → B2B-Center → документация и разъяснения.</li>
+        <li><strong>Групповой вход:</strong> ООО «Золотой Актив» → квалификация поставщика для других активов холдинга.</li>
+      </ul>
+    </section>
+
+    <!-- 10. РИСКИ -->
+    <section id="risks">
+      <h2 class="section-title">10. Риски</h2>
+      <p class="section-lead">Ключевые риски, вероятность/влияние и рекомендуемые действия</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Риск</th><th>Вероятность / влияние</th><th>Факты</th><th>Действие</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Смешение очередей ЗИФ</td>
+              <td><span class="rating low">Высокое / высокое</span></td>
+              <td>ЗИФ-2 600 тыс. т/год и ЗИФ-3 1,5 млн т/год фигурируют параллельно</td>
+              <td>Всегда указывать шифр, очередь, номер позиции и границы лота</td>
+            </tr>
+            <tr>
+              <td>Изменения ПД и экологическое соответствие</td>
+              <td><span class="rating mid">Среднее / высокое</span></td>
+              <td>Росприроднадзор в 2025 г. сообщал об 11 нарушениях, включая отступления от одобренной ПД</td>
+              <td>Фиксировать все отклонения, согласования и комплект исполнительной документации</td>
+            </tr>
+            <tr>
+              <td>Удалённая логистика</td>
+              <td><span class="rating low">Высокое / высокое</span></td>
+              <td>Озерновское расположено в труднодоступном районе Камчатки</td>
+              <td>Разбивка на транспортабельные блоки, упаковка, запас ЗИП, зимнее исполнение</td>
+            </tr>
+            <tr>
+              <td>Постоплата</td>
+              <td><span class="rating mid">Среднее / среднее</span></td>
+              <td>В актуальных процедурах предпочтительна 100% постоплата</td>
+              <td>Банковская линия, факторинг, авансовая гарантия или этапная приёмка</td>
+            </tr>
+            <tr>
+              <td>Срок лицензии</td>
+              <td><span class="rating mid">Среднее / высокое</span></td>
+              <td>Публично указывался срок ключевой лицензии до 01.07.2030</td>
+              <td>Проверить актуальный статус и график продления до крупного контракта</td>
+            </tr>
+            <tr>
+              <td>Интегратор/генпроектировщик задаёт марку</td>
+              <td><span class="rating low">Высокое / высокое</span></td>
+              <td>Спецификации могут быть сформированы до тендера</td>
+              <td>Входить на стадии исходных данных, не ждать публикации закупки</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11. ПЛАН -->
+    <section id="plan">
+      <h2 class="section-title">11. План действий для «Технохима»</h2>
+      <p class="section-lead">Конкретные шаги на ближайший горизонт</p>
+
+      <ol>
+        <li><strong>Сегодня:</strong> открыть тендер №4516819, скачать ТЗ и установить полный состав ёмкостного оборудования ЗИФ-3.</li>
+        <li><strong>В течение 48 часов:</strong> связаться с ЕМС и запросить подтверждение текущего шифра проекта, ответственного ГИП/главного технолога и сроков выпуска опросных листов.</li>
+        <li>Подготовить единый пакет vendor data: типовые чертежи, массы, нагрузки, потребление, материалы, футеровка, КИП, климатическое и сейсмическое исполнение, транспортная разбивка.</li>
+        <li>Разработать карту смежных позиций ЗИФ-3: ёмкости → мешалки → насосы → гидроциклоны → пресс-фильтры → фильтрат → реагентные узлы → хвосты.</li>
+        <li>Запросить итоги архивных тендеров по пресс-фильтрам и мельнице, чтобы определить выбранных поставщиков и предложить стыковочное/вспомогательное оборудование.</li>
+        <li>Создать ежедневный мониторинг по заказчику, организатору и кодам: ЗИФ-3, СГ-0xx, БАМ, Хомут, Озерновское, контактные чаны, пресс-фильтры, гидроциклоны.</li>
+      </ol>
+
+      <div class="callout green">
+        <strong>Итог.</strong> АО «СиГМА» / Озерновский ГМК — действующий золотодобывающий заказчик с подтверждённой выручкой 13,43 млрд руб. (2025), активной комплектацией ЗИФ-3 (1,5 млн т/год) и параллельной проектной линией БАМ/Хомут. Для «Технохима» это приоритетный текущий аккаунт: ёмкостное оборудование, насосы, гидроциклоны, пресс-фильтры, контактные чаны и реагентные узлы.
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Технохим · Инвестиционная аналитика · АО «СиГМА» (ИНН 7702336131) · Актуальность: 13 июля 2026 · Конфиденциально
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  function onScroll() {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) cur = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+</script>
+
+<!-- Floating back to mainpage -->
+<a href="mainpage.html" class="back-fab" title="Вернуться к списку компаний">← На главную</a>
+
+</body>
+</html>

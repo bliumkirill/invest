@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Инвестиционные проекты · Технохим</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2c5282;
+      --accent: #c9a227;
+      --bg: #f0f2f5;
+      --card: #ffffff;
+      --text: #1a202c;
+      --text-muted: #4a5568;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 28px 40px 32px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .header .brand {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: .7;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .header .sub {
+      font-size: 14px;
+      opacity: .8;
+      max-width: 640px;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 28px 60px;
+      width: 100%;
+    }
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    /* Buttons grid */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .company-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all .2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .company-btn:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px rgba(26,54,93,.12);
+      transform: translateY(-2px);
+    }
+    .company-btn:active {
+      transform: translateY(0);
+    }
+    .btn-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+      letter-spacing: -.5px;
+    }
+    .btn-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .btn-text .name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+    .btn-text .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .btn-arrow {
+      color: var(--accent);
+      font-size: 20px;
+      flex-shrink: 0;
+      opacity: .6;
+      transition: opacity .15s, transform .15s;
+    }
+    .company-btn:hover .btn-arrow {
+      opacity: 1;
+      transform: translateX(3px);
+    }
+
+    /* Info block */
+    .info {
+      margin-top: 40px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 26px;
+      border-left: 4px solid var(--accent);
+    }
+    .info h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .info p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 22px 20px 26px; }
+      .header h1 { font-size: 22px; }
+      .main { padding: 28px 16px 48px; }
+      .btn-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">Технохим · Инвестиционная аналитика</div>
+      <h1>Инвестиционные проекты</h1>
+      <p class="sub">Аналитические профили компаний и инвестиционных объектов. Выберите компанию для перехода к подробному отчёту.</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="section-label">Компании</div>
+
+    <div class="btn-grid">
+
+      <a class="company-btn" href="EVRAZ.html">
+        <div class="btn-icon">ЕВ</div>
+        <div class="btn-text">
+          <div class="name">ПАО «ЕВРАЗ»</div>
+          <div class="hint">Инвестиционные проекты · оборудование</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="GIAP.html">
+        <div class="btn-icon">ГИ</div>
+        <div class="btn-text">
+          <div class="name">АО «ГИАП»</div>
+          <div class="hint">Корпоративный профиль · проекты · закупки</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="AVITON.html">
+        <div class="btn-icon">АВ</div>
+        <div class="btn-text">
+          <div class="name">ООО «АВИТОН»</div>
+          <div class="hint">Газовое и отопительное оборудование</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="KMIKK.html">
+        <div class="btn-icon">КМ</div>
+        <div class="btn-text">
+          <div class="name">ООО «КМИКК ИНЖИНИРИНГ»</div>
+          <div class="hint">Удоканская медь · CIECC · подряд</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="KRIOGAZVYS.html">
+        <div class="btn-icon">КВ</div>
+        <div class="btn-text">
+          <div class="name">ООО «КРИОГАЗ-ВЫСОЦК»</div>
+          <div class="hint">Терминал СПГ · модернизация</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="PhosAgro.html">
+        <div class="btn-icon">ФА</div>
+        <div class="btn-text">
+          <div class="name">ПАО «ФОСАГРО»</div>
+          <div class="hint">Горно-химический холдинг · удобрения · оборудование</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="Schekozot.html">
+        <div class="btn-icon">ЩА</div>
+        <div class="btn-text">
+          <div class="name">АО «Щекиноазот»</div>
+          <div class="hint">Метанол · аммиак · карбамид · проекты</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="Rusredmet.html">
+        <div class="btn-icon">РМ</div>
+        <div class="btn-text">
+          <div class="name">АО «ГК «РУСРЕДМЕТ»</div>
+          <div class="hint">Редкие металлы · проекты · закупки</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="Zarubezhneft.html">
+        <div class="btn-icon">ЗН</div>
+        <div class="btn-text">
+          <div class="name">АО «ЗАРУБЕЖНЕФТЬ»</div>
+          <div class="hint">Нефтегаз · зарубежные проекты</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="Razvitie.html">
+        <div class="btn-icon">РЗ</div>
+        <div class="btn-text">
+          <div class="name">АО «РАЗВИТИЕ»</div>
+          <div class="hint">Инвестиции · проектный контур</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="Roschim.html">
+        <div class="btn-icon">РХ</div>
+        <div class="btn-text">
+          <div class="name">АО «РОСХИМ»</div>
+          <div class="hint">Химическая промышленность · проекты</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="UKOpek.html">
+        <div class="btn-icon">ОП</div>
+        <div class="btn-text">
+          <div class="name">АО «УК ОПЭК»</div>
+          <div class="hint">Управляющая компания · ОПЭК</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="AdnikanSPG.html">
+        <div class="btn-icon">АС</div>
+        <div class="btn-text">
+          <div class="name">ООО «АДНИКАН СПГ»</div>
+          <div class="hint">Малотоннажный СПГ · проект</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="NORE.html">
+        <div class="btn-icon">НР</div>
+        <div class="btn-text">
+          <div class="name">ПАО «НОРЭ»</div>
+          <div class="hint">Сертификация · НК · ПНР</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="CMI.html">
+        <div class="btn-icon">ЦМ</div>
+        <div class="btn-text">
+          <div class="name">ООО «ЦВЕТМЕТИНЖИНИРИНГ»</div>
+          <div class="hint">Проектный институт · РМК-контур</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+
+      <a class="company-btn" href="SiGMA.html">
+        <div class="btn-icon">СГ</div>
+        <div class="btn-text">
+          <div class="name">АО «СиГМА»</div>
+          <div class="hint">Озерновское · ЗИФ · добыча золота</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="OTEKO.html">
+        <div class="btn-icon">ОТ</div>
+        <div class="btn-text">
+          <div class="name">ООО «ОТЭКО»</div>
+          <div class="hint">Портовая инфраструктура · Тамань</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+      <a class="company-btn" href="EMC.html">
+        <div class="btn-icon">ЕМ</div>
+        <div class="btn-text">
+          <div class="name">ООО «ЕМС»</div>
+          <div class="hint">Генпроектировщик · Озерновское · ЗИФ</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+
+    </div>
+
+    <div class="info">
+      <h2>О материалах</h2>
+      <p>Каждый отчёт содержит корпоративный профиль, финансовый анализ, контакты, тендерную активность и стратегию коммерческого входа. Материалы подготовлены для коммерческой и проектной работы компании «Технохим». Данные носят конфиденциальный характер.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Технохим · Инвестиционная аналитика · Конфиденциально
+  </footer>
+
+</body>
+</html>

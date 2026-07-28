@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аналитический отчёт — АО «ГК «РУСРЕДМЕТ» ИНН 7807217460</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2c5282;
+      --accent: #c9a227;
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1a202c;
+      --text-muted: #4a5568;
+      --border: #e2e8f0;
+      --success: #276749;
+      --warning: #c05621;
+      --danger: #9b2c2c;
+      --sidebar-w: 280px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--primary);
+      color: #fff;
+      overflow-y: auto;
+      z-index: 1000;
+      transition: transform 0.3s ease;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+    }
+
+    .sidebar-header {
+      padding: 24px 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .sidebar-header h1 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      line-height: 1.4;
+    }
+
+    .sidebar-header .sub {
+      font-size: 11px;
+      opacity: 0.7;
+      margin-top: 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 12px 0 40px;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 10px 20px;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 13px;
+      border-left: 3px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border-left-color: var(--accent);
+    }
+
+    .nav-list .nav-group {
+      padding: 14px 20px 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.5;
+      font-weight: 600;
+    }
+
+    .main {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar .date {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .topbar .badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .content {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 28px 80px;
+    }
+
+    section {
+      margin-bottom: 48px;
+      scroll-margin-top: 70px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--accent);
+      display: inline-block;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--primary-light);
+      margin: 28px 0 12px;
+    }
+
+    h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 18px 0 8px;
+      color: var(--text);
+    }
+
+    p { margin-bottom: 12px; }
+
+    ul, ol {
+      margin: 8px 0 16px 22px;
+    }
+
+    li { margin-bottom: 5px; }
+
+    strong { font-weight: 600; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .rating.high { background: #c6f6d5; color: var(--success); }
+    .rating.mid  { background: #feebc8; color: var(--warning); }
+    .rating.low  { background: #fed7d7; color: var(--danger); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 6px 16px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .meta-grid dt {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .meta-grid dd { font-weight: 500; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 24px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--card);
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: #fffbeb;
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+    }
+
+    .callout.blue {
+      border-left-color: var(--primary);
+      background: #ebf8ff;
+    }
+
+    .callout.green {
+      border-left-color: var(--success);
+      background: #f0fff4;
+    }
+
+    .callout.red {
+      border-left-color: var(--danger);
+      background: #fff5f5;
+    }
+
+    .priority-box {
+      display: inline-block;
+      background: #feebc8;
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #edf2f7;
+      color: var(--primary);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin: 2px 2px 2px 0;
+      font-weight: 500;
+    }
+
+    .footer-note {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main {
+        margin-left: 0;
+      }
+      .menu-toggle {
+        display: inline-block;
+      }
+      .content {
+        padding: 24px 16px 60px;
+      }
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* Floating back button */
+    .back-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background: var(--primary, #1a365d);
+      color: #fff !important;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none !important;
+      box-shadow: 0 4px 16px rgba(26, 54, 93, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      font-family: inherit;
+      line-height: 1.2;
+    }
+    .back-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26, 54, 93, 0.45);
+      background: var(--primary-light, #2c5282);
+      color: #fff !important;
+    }
+    .back-fab:active {
+      transform: translateY(0);
+    }
+    @media (max-width: 900px) {
+      .back-fab {
+        bottom: 16px;
+        right: 16px;
+        padding: 11px 16px;
+        font-size: 13px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1>Глубокий анализ<br>АО «ГК «РУСРЕДМЕТ»</h1>
+    <div class="sub">ИНН 7807217460 · Аналитический отчёт</div>
+  </div>
+  <ul class="nav-list">
+    <li class="nav-group">Обзор</li>
+    <li><a href="#summary" class="nav-link">1. Резюме для решения</a></li>
+    <li><a href="#identity" class="nav-link">2. Идентификация и профиль</a></li>
+    <li><a href="#business" class="nav-link">3. Бизнес-модель и активы</a></li>
+    <li><a href="#management" class="nav-link">4. Руководство и решения</a></li>
+    <li><a href="#ownership" class="nav-link">5. Акционеры и контур</a></li>
+    <li><a href="#finance" class="nav-link">6. Финансовая оценка</a></li>
+    <li class="nav-group">Проекты и закупки</li>
+    <li><a href="#projects" class="nav-link">7. Портфель и проекты</a></li>
+    <li><a href="#procurement" class="nav-link">8. Закупочная система</a></li>
+    <li><a href="#portfolio" class="nav-link">9. Соответствие портфеля</a></li>
+    <li class="nav-group">Коммерческий вход</li>
+    <li><a href="#entry" class="nav-link">10. Приоритетные точки входа</a></li>
+    <li><a href="#influence" class="nav-link">11. Карта влияния</a></li>
+    <li><a href="#contacts" class="nav-link">12. Контактная карта</a></li>
+    <li><a href="#scenarios" class="nav-link">13. Сценарии контакта</a></li>
+    <li class="nav-group">Риски и план</li>
+    <li><a href="#risks" class="nav-link">14. Риски и due diligence</a></li>
+    <li><a href="#plan" class="nav-link">15. План 30–60–90</a></li>
+    <li><a href="#decision" class="nav-link">16. Итоговое решение</a></li>
+    <li><a href="#sources" class="nav-link">17. Источники</a></li>
+  </ul>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Меню</button>
+    <div class="date">Актуальность данных: 22 июля 2026 г.</div>
+    <span class="badge">Технохим · коммерческий фокус</span>
+  </div>
+
+  <div class="content">
+
+    <!-- ========== HEADER ========== -->
+    <section id="header" style="margin-bottom:36px;">
+      <p style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Инвестиционная аналитика</p>
+      <h1 style="font-size:28px;color:var(--primary);line-height:1.3;margin-bottom:12px;">Глубокий анализ<br>АО «ГК «РУСРЕДМЕТ» / ИНН 7807217460</h1>
+      <p style="font-size:15px;color:var(--text-muted);max-width:720px;">Инжиниринговая группа редких металлов: технологии, производство и возможная кооперация. Фокус — комплектные проекты, субподряд и разделение зон ответственности по оборудованию.</p>
+    </section>
+
+    <!-- ========== 1. SUMMARY ========== -->
+    <section id="summary">
+      <h2 class="section-title">1. Резюме для принятия решения</h2>
+      <p class="section-lead">Главный вывод, коммерческий потенциал и условия успешного входа</p>
+
+      <div class="priority-box">КОММЕРЧЕСКИЙ ПРИОРИТЕТ B — партнёр / интегратор · Предварительная оценка 68/100</div>
+
+      <div class="callout">
+        <strong>ВЫВОД — Рекомендуемая квалификация аккаунта:</strong> Не классический конечный заказчик, а близкий по компетенциям инжиниринговый и производственный контур; лучший сценарий — кооперация по комплектным проектам и субподряду.
+      </div>
+
+      <h3>Ключевые параметры</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Оценка</th>
+              <th>Комментарий</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Коммерческий приоритет</td>
+              <td><span class="rating mid">B — партнёр / интегратор</span></td>
+              <td>Оценка с учётом масштаба, доступности входа и проектного риска</td>
+            </tr>
+            <tr>
+              <td>Предварительный балл</td>
+              <td><strong>68/100</strong></td>
+              <td>Не является кредитным рейтингом</td>
+            </tr>
+            <tr>
+              <td>Первая модель входа</td>
+              <td>Предложить не каталог, а матрицу разделения ответственности по 6–8 типам оборудования</td>
+              <td>Начать с квалификации задачи и владельца бюджета</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Почему объект заслуживает внимания</h3>
+      <ul>
+        <li>Полный цикл: лабораторные исследования, технология, проектирование ПД/РД, конструирование нестандартного оборудования, производство, монтаж, ПНР и сопровождение.</li>
+        <li>Более 150 реализованных проектов, более 200 сотрудников; собственные НИЦ, производство и проектно-конструкторский центр.</li>
+        <li>Компания сама выпускает емкостное, фильтровальное, сорбционное, экстракционное и другое оборудование — по части позиций является конкурентом «Технохима».</li>
+        <li><strong>Ключевой риск первого шага:</strong> пересечение продуктовых линеек создаёт риск прямой конкуренции и утечки клиентского доступа.</li>
+      </ul>
+    </section>
+
+    <!-- ========== 2. IDENTITY ========== -->
+    <section id="identity">
+      <h2 class="section-title">2. Идентификация и юридический профиль</h2>
+      <p class="section-lead">Реквизиты, правоспособность, адреса и ограничения открытых данных</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Сведения</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ОГРН</td>
+              <td>1187847362350</td>
+            </tr>
+            <tr>
+              <td>Регистрация</td>
+              <td>04.12.2018; историческая деятельность группы — более 25 лет</td>
+            </tr>
+            <tr>
+              <td>Адрес</td>
+              <td>Санкт-Петербург, Красное Село, Кингисеппское ш., 47Р</td>
+            </tr>
+            <tr>
+              <td>Генеральный директор</td>
+              <td>Андрей Валерьевич Нечаев</td>
+            </tr>
+            <tr>
+              <td>Реестродержатель</td>
+              <td>АО «РТ-Регистратор»</td>
+            </tr>
+            <tr>
+              <td>Профиль</td>
+              <td>Гидрометаллургия, редкие металлы, проектирование и производство химико-технологического оборудования</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout blue">
+        <strong>DUE DILIGENCE — Проверка перед договором:</strong> Запросить свежую выписку ЕГРЮЛ, устав, полномочия подписанта, карточку предприятия, лицензии/СРО, сведения о конечном покупателе и актуальные банковские реквизиты.
+      </div>
+    </section>
+
+    <!-- ========== 3. BUSINESS ========== -->
+    <section id="business">
+      <h2 class="section-title">3. Бизнес-модель, активы и компетенции</h2>
+      <p class="section-lead">Как компания создаёт ценность и где возникает потребность в оборудовании</p>
+
+      <ul>
+        <li>Полный цикл: лабораторные исследования, технология, проектирование ПД/РД, конструирование нестандартного оборудования, производство, монтаж, ПНР и сопровождение.</li>
+        <li>Более 150 реализованных проектов, более 200 сотрудников; собственные НИЦ, производство и проектно-конструкторский центр.</li>
+        <li>Компания сама выпускает емкостное, фильтровальное, сорбционное, экстракционное и другое оборудование — по части позиций является конкурентом «Технохима».</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Коммерческая интерпретация:</strong> Продажа должна быть привязана не к отрасли в целом, а к конкретному активу, технологическому узлу, стадии проекта и владельцу технического решения. До получения этих четырёх параметров лид остаётся неквалифицированным.
+      </div>
+    </section>
+
+    <!-- ========== 4. MANAGEMENT ========== -->
+    <section id="management">
+      <h2 class="section-title">4. Руководство и архитектура решений</h2>
+      <p class="section-lead">Кто принимает стратегическое, техническое, проектное и закупочное решение</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Роль</th>
+              <th>Лицо / канал</th>
+              <th>Значение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Собственник и гендиректор</td>
+              <td>А. В. Нечаев</td>
+              <td>Решение о кооперации и крупных проектах</td>
+            </tr>
+            <tr>
+              <td>Отдел закупок</td>
+              <td>+7 (812) 741-72-95, доб. 219</td>
+              <td>Вход для субпоставщика</td>
+            </tr>
+            <tr>
+              <td>Отдел продаж</td>
+              <td>+7 (921) 333-02-19; sales@rusredmet.ru</td>
+              <td>Идентификация текущих проектов</td>
+            </tr>
+            <tr>
+              <td>Проектно-конструкторский центр</td>
+              <td>Красное Село, ул. Юных Пионеров, 38Б</td>
+              <td>Включение оборудования в проект</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout blue">
+        <strong>МОДЕЛЬ — Архитектура решения:</strong> Стратегический спонсор утверждает ресурс и модель кооперации; технический блок определяет применимость; проектировщик фиксирует требования; закупки проводят процедуру; эксплуатация принимает оборудование.
+      </div>
+    </section>
+
+    <!-- ========== 5. OWNERSHIP ========== -->
+    <section id="ownership">
+      <h2 class="section-title">5. Акционеры, бенефициары и корпоративный контур</h2>
+      <p class="section-lead">Установленный и вероятный контроль, связанные общества и границы достоверности</p>
+
+      <div class="callout">
+        <strong>СОБСТВЕННОСТЬ — Контур контроля:</strong> Андрей Валерьевич Нечаев публично фигурирует как генеральный директор и учредитель/владелец. Для АО точную актуальную долю следует подтверждать реестром акционеров или анкетой контрагента.
+      </div>
+
+      <ul>
+        <li>Фактический контроль выглядит персонифицированным: собственник, руководитель и ключевая технологическая экспертиза сосредоточены в одном управленческом контуре.</li>
+        <li>Операционный контур разнесён между офисом, НИЦ, проектно-конструкторским центром, двумя производственно-складскими площадками и представительством на Урале.</li>
+        <li>Компания пересекается с «Технохимом» по части инжиниринга и оборудования; базовая модель — не только продажа, но и кооперация под конечного заказчика с заранее разделёнными зонами ответственности.</li>
+      </ul>
+
+      <h3>Что обязательно подтвердить документально</h3>
+      <ul>
+        <li>Актуальных акционеров/участников и размеры долей.</li>
+        <li>Конечного бенефициара и лиц, имеющих право давать обязательные указания.</li>
+        <li>Полномочия конкретного юридического лица покупать оборудование и утверждать производителя.</li>
+        <li>Реестродержателя для АО и актуальность раскрытия на дату сделки.</li>
+      </ul>
+    </section>
+
+    <!-- ========== 6. FINANCE ========== -->
+    <section id="finance">
+      <h2 class="section-title">6. Финансово-деловая оценка</h2>
+      <p class="section-lead">Масштаб, динамика и ограничения интерпретации открытой отчётности</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Показатель</th>
+              <th>2025</th>
+              <th>Вывод</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Выручка</td>
+              <td><strong>882,4 млн ₽</strong></td>
+              <td>Снижение после 1,493 млрд ₽ в 2024</td>
+            </tr>
+            <tr>
+              <td>Чистая прибыль</td>
+              <td><strong>13,3 млн ₽</strong></td>
+              <td>Низкая маржа, но положительный результат</td>
+            </tr>
+            <tr>
+              <td>Оценка стоимости</td>
+              <td>около 651,8 млн ₽</td>
+              <td>Средняя компания с реальным производством</td>
+            </tr>
+            <tr>
+              <td>Торги как поставщик</td>
+              <td>29 участий, 18 побед</td>
+              <td>Подтверждён опыт работы с крупными заказчиками</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout red">
+        <strong>РИСК — Финансовый вывод:</strong> Открытая отчётность используется для первичного скрининга и не заменяет анализ актуального баланса, денежных потоков, портфеля заказов, кредитных лимитов и платёжной дисциплины конкретного покупателя.
+      </div>
+    </section>
+
+    <!-- ========== 7. PROJECTS ========== -->
+    <section id="projects">
+      <h2 class="section-title">7. Портфель и активные проекты</h2>
+      <p class="section-lead">Проекты и активы, формирующие ближайшие технологические потребности</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Кейс</th>
+              <th>Содержание</th>
+              <th>Значение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Газпром / Уралпроминжиниринг</td>
+              <td>Сорбционное извлечение лития из пластовых вод</td>
+              <td>Потенциал комплектных модулей, фильтрации, емкостей</td>
+            </tr>
+            <tr>
+              <td>АО «ЧМЗ»</td>
+              <td>Получение WO₃ из отходов твёрдых сплавов</td>
+              <td>Реакторное, фильтрационное, емкостное оборудование</td>
+            </tr>
+            <tr>
+              <td>ООО «Инэнерджи»</td>
+              <td>Получение высокочистого ванадия и очистка сточных вод</td>
+              <td>Материалы исполнения и коррозионная стойкость</td>
+            </tr>
+            <tr>
+              <td>Комплексы отходов I–II классов</td>
+              <td>Изготовление оборудования для производственно-технических комплексов</td>
+              <td>Кооперация по нестандартным аппаратам</td>
+            </tr>
+            <tr>
+              <td>Электронный лом, Самарская область</td>
+              <td>Извлечение редкоземельных металлов</td>
+              <td>Ранний технологический рынок</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Проверка стадии до выхода</h3>
+      <ul>
+        <li>Кто заказчик и кто финансирует проект.</li>
+        <li>Текущая стадия: концепция / FEED / ПД / РД / закупка / СМР / модернизация.</li>
+        <li>Какие позиции уже законтрактованы и когда замораживается vendor list.</li>
+        <li>Кто является проектировщиком, EPC/EPCM-подрядчиком и техническим заказчиком.</li>
+      </ul>
+    </section>
+
+    <!-- ========== 8. PROCUREMENT ========== -->
+    <section id="procurement">
+      <h2 class="section-title">8. Закупочная система и прямые тендерные сигналы</h2>
+      <p class="section-lead">Как попасть в процедуру и какие сигналы спроса подтверждены</p>
+
+      <ul>
+        <li>Публичный закупочный след ограничен: компания чаще выступает поставщиком/подрядчиком, а не крупным заказчиком.</li>
+        <li>Вход должен идти через отдел закупок и руководителей текущих проектов; формальный тендерный мониторинг вторичен.</li>
+        <li>Ключ к кооперации — разделить зоны: «Русредмет» оставляет технологию/полимерное оборудование, «Технохим» закрывает металлические аппараты, МПУ, теплообмен и сложные комплектные узлы.</li>
+      </ul>
+
+      <h3>Прямые карточки и закупочные маршруты</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Предмет / маршрут</th>
+              <th>Канал</th>
+              <th>Статус</th>
+              <th>Коммерческий сигнал</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Официальный отдел закупок</td>
+              <td>Прямой канал</td>
+              <td>Действующий</td>
+              <td>Публичная отдельная ЭТП не выявлена; вход через закупки и проектную команду</td>
+            </tr>
+            <tr>
+              <td>Государственные контракты и реестровый след</td>
+              <td>Карточка юридического лица</td>
+              <td>Вторичный источник</td>
+              <td>Показывает опыт исполнения, но не заменяет проектный backlog</td>
+            </tr>
+            <tr>
+              <td>Проекты группы</td>
+              <td>Официальная страница</td>
+              <td>Действующая витрина</td>
+              <td>Лучший источник для привязки предложения к конкретной технологии</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== 9. PORTFOLIO ========== -->
+    <section id="portfolio">
+      <h2 class="section-title">9. Соответствие продуктового портфеля «Технохима»</h2>
+      <p class="section-lead">Продуктовые группы, приоритет и доказательства, необходимые заказчику</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Направление</th>
+              <th>Потенциал</th>
+              <th>Комментарий</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Реакторное / теплообменное</td>
+              <td><span class="rating high">Высокий</span></td>
+              <td>Дополнение к гидрометаллургическим технологиям</td>
+            </tr>
+            <tr>
+              <td>Фильтрационное / емкостное</td>
+              <td><span class="rating mid">Средний</span></td>
+              <td>Есть собственное производство — возможна конкуренция</td>
+            </tr>
+            <tr>
+              <td>МПУ</td>
+              <td><span class="rating high">Высокий</span></td>
+              <td>Специализированная позиция для комплектных установок</td>
+            </tr>
+            <tr>
+              <td>Сепарация / эжекторы / вакуум</td>
+              <td><span class="rating mid">Средний–высокий</span></td>
+              <td>Возможность субподряда</td>
+            </tr>
+            <tr>
+              <td>Производственные установки</td>
+              <td><span class="rating high">Высокий</span></td>
+              <td>Совместные EPC/EP-пакеты</td>
+            </tr>
+            <tr>
+              <td>Полимерное оборудование</td>
+              <td><span class="rating low">Низкий</span></td>
+              <td>Прямая зона компетенции «Русредмета»</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>ПРИОРИТЕТ — Правило предложения:</strong> В первый контакт выносить не весь каталог, а 3–4 наиболее доказуемых решения с близкими средами, параметрами, материалами, сертификацией и референсами.
+      </div>
+    </section>
+
+    <!-- ========== 10. ENTRY ========== -->
+    <section id="entry">
+      <h2 class="section-title">10. Приоритетные точки входа</h2>
+      <p class="section-lead">Конкретные коммерческие действия и логика выбора первого проекта</p>
+
+      <ol>
+        <li>Предложить не каталог, а матрицу разделения ответственности по 6–8 типам оборудования.</li>
+        <li>Запросить перечень проектов в стадии ОТР/ПД/РД, где ещё не выбран изготовитель аппаратов.</li>
+        <li>Начать с одного пилотного пакета: аппарат + расчёты + КД + МПУ/обвязка, с жёстким разграничением интеллектуальной собственности.</li>
+        <li>Зафиксировать правила неконкуренции и прямого выхода к конечному заказчику.</li>
+      </ol>
+
+      <h3>Квалификационные вопросы</h3>
+      <ul>
+        <li>Какой объект и технологический узел рассматриваются?</li>
+        <li>Кто выпускает опросный лист и утверждает аналог?</li>
+        <li>Кто покупатель по договору и источник финансирования?</li>
+        <li>Каков срок замораживания исходных данных и поставки?</li>
+        <li>Какие сертификаты, референсы и формат vendor-data обязательны?</li>
+      </ul>
+    </section>
+
+    <!-- ========== 11. INFLUENCE ========== -->
+    <section id="influence">
+      <h2 class="section-title">11. Карта влияния и ролей</h2>
+      <p class="section-lead">Интересы участников, влияние на выбор и сообщение для каждой роли</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Роль</th>
+              <th>Лицо / контур</th>
+              <th>Практическое значение</th>
+              <th>Влияние</th>
+              <th>Сообщение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Собственник и гендиректор</td>
+              <td>А. В. Нечаев</td>
+              <td>Решение о кооперации и крупных проектах</td>
+              <td><span class="rating mid">Высокое</span></td>
+              <td>Риски, экономика и ценность для проекта</td>
+            </tr>
+            <tr>
+              <td>Отдел закупок</td>
+              <td>+7 (812) 741-72-95, доб. 219</td>
+              <td>Вход для субпоставщика</td>
+              <td><span class="rating high">Очень высокое</span></td>
+              <td>Техническая применимость, референсы, сроки и документация</td>
+            </tr>
+            <tr>
+              <td>Отдел продаж</td>
+              <td>+7 (921) 333-02-19; sales@rusredmet.ru</td>
+              <td>Идентификация текущих проектов</td>
+              <td><span class="rating mid">Высокое</span></td>
+              <td>Риски, экономика и ценность для проекта</td>
+            </tr>
+            <tr>
+              <td>Проектно-конструкторский центр</td>
+              <td>Красное Село, ул. Юных Пионеров, 38Б</td>
+              <td>Включение оборудования в проект</td>
+              <td><span class="rating high">Очень высокое</span></td>
+              <td>Техническая применимость, референсы, сроки и документация</td>
+            </tr>
+            <tr>
+              <td>Эксплуатация / конечная площадка</td>
+              <td>Главный инженер и служба надёжности конкретного актива</td>
+              <td>Подтверждает ремонтопригодность и принимает оборудование</td>
+              <td><span class="rating mid">Высокое</span></td>
+              <td>TCO, ЗИП, сервис, обучение</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout blue">
+        <strong>ВОПРОСЫ — Ключевая неизвестная:</strong> Нужно установить, кто формирует ТЗ, кто утверждает производителя, кто проводит закупку и кто принимает оборудование. Эти роли часто принадлежат разным организациям.
+      </div>
+    </section>
+
+    <!-- ========== 12. CONTACTS ========== -->
+    <section id="contacts">
+      <h2 class="section-title">12. Контактная карта</h2>
+      <p class="section-lead">Официальные каналы, публичные мобильные и персональные деловые контакты</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Контакт</th>
+              <th>Канал</th>
+              <th>Назначение</th>
+              <th>Актуальность / доверие</th>
+              <th>Примечание</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Приёмная</td>
+              <td>+7 (812) 741-72-95; secretar@rusredmet.ru</td>
+              <td>Общая маршрутизация</td>
+              <td>Высокая — официальный сайт</td>
+              <td>Рабочее время 8:30–17:15</td>
+            </tr>
+            <tr>
+              <td>Отдел закупок</td>
+              <td>+7 (812) 741-72-95, доб. 219</td>
+              <td>Субпоставки и закупка МТР</td>
+              <td>Высокая — официальный сайт</td>
+              <td>Прямой добавочный номер</td>
+            </tr>
+            <tr>
+              <td>Отдел продаж</td>
+              <td>+7 (921) 333-02-19; sales@rusredmet.ru</td>
+              <td>Проекты и коммерческий блок</td>
+              <td>Высокая — официальный сайт</td>
+              <td>Публичный мобильный, первый вход по кооперации</td>
+            </tr>
+            <tr>
+              <td>Дополнительный мобильный 1</td>
+              <td>+7 (922) 611-01-37</td>
+              <td>Назначение публично не раскрыто</td>
+              <td>Средняя — реестровый агрегатор</td>
+              <td>Перед звонком подтвердить принадлежность через приёмную</td>
+            </tr>
+            <tr>
+              <td>Дополнительный мобильный 2</td>
+              <td>+7 (931) 349-61-70</td>
+              <td>Назначение публично не раскрыто</td>
+              <td>Средняя — реестровый агрегатор</td>
+              <td>Перед звонком подтвердить принадлежность через приёмную</td>
+            </tr>
+            <tr>
+              <td>Андрей В. Нечаев</td>
+              <td>anechaev@rusredmet.ru; avnechaev@mail.ru</td>
+              <td>Гендиректор / технологический контур</td>
+              <td>Средняя–высокая: отраслевое издание + реестровый источник</td>
+              <td>Не начинать с массовой презентации; отправлять предметную модель кооперации</td>
+            </tr>
+            <tr>
+              <td>Проектно-конструкторский центр</td>
+              <td>СПб, Красное Село, ул. Юных Пионеров, 38Б</td>
+              <td>Проектирование и спецификации</td>
+              <td>Высокая — официальный сайт</td>
+              <td>Канал для технической сессии</td>
+            </tr>
+            <tr>
+              <td>Представительство на Урале</td>
+              <td>Верхняя Пышма, ул. Калинина, 8</td>
+              <td>Работа с промышленными заказчиками Урала</td>
+              <td>Высокая — официальный сайт</td>
+              <td>Запросить локального руководителя через приёмную</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>КОНТАКТЫ — Правило использования контактов:</strong> Публичный мобильный или персональный e-mail допустимо использовать только для деловой маршрутизации по релевантному контексту. Номера со средней достоверностью сначала подтверждать через официальный канал.
+      </div>
+    </section>
+
+    <!-- ========== 13. SCENARIOS ========== -->
+    <section id="scenarios">
+      <h2 class="section-title">13. Сценарии первого контакта</h2>
+      <p class="section-lead">Звонок, письмо, техническая сессия и фиксация следующего шага</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Сценарий</th>
+              <th>Формулировка / действие</th>
+              <th>Целевой результат</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Звонок в официальный канал</td>
+              <td>Коротко назвать «Технохим», предмет — реакторное / теплообменное, попросить соединить с владельцем технической потребности/закупки.</td>
+              <td>Получить ФИО, роль, e-mail и название проекта; не проводить полную презентацию через приёмную.</td>
+            </tr>
+            <tr>
+              <td>Письмо закупкам/снабжению</td>
+              <td>Тема: «Реакторное / теплообменное для проектов АО «ГК «РУСРЕДМЕТ» — квалификация изготовителя и техническая сессия».</td>
+              <td>Приложить 1–2 страницы: релевантные референсы, параметры, сертификаты, сроки и контакты инженера.</td>
+            </tr>
+            <tr>
+              <td>Техническая сессия 30–45 минут</td>
+              <td>Разобрать 2–3 узла по рабочим средам, параметрам, материалам, документации и границам ответственности.</td>
+              <td>Добиться опросного листа, перечня незаконтрактованных позиций или маршрута включения в vendor list.</td>
+            </tr>
+            <tr>
+              <td>Следующий шаг</td>
+              <td>Предложить не каталог, а матрицу разделения ответственности по 6–8 типам оборудования.</td>
+              <td>Зафиксировать владельца действия, срок и критерий прохождения следующего gate.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Короткий текст первого письма</h3>
+      <div class="callout blue">
+        <strong>ШАБЛОН — Тема: профильное оборудование — квалификация изготовителя и техническая сессия</strong><br><br>
+        Коллеги, добрый день. Компания «Технохим» проектирует и изготавливает технологическое оборудование для нефтегазовых, химических и энергетических производств. Просим маршрутизировать обращение владельцу технической потребности по проектам АО «ГК «РУСРЕДМЕТ». Готовы на короткой сессии показать релевантные референсы, параметры, материалы, документацию и сроки; после подтверждения задачи направим предметный qualification pack.
+      </div>
+    </section>
+
+    <!-- ========== 14. RISKS ========== -->
+    <section id="risks">
+      <h2 class="section-title">14. Риски и due diligence</h2>
+      <p class="section-lead">Коммерческие, корпоративные, проектные и договорные риски</p>
+
+      <div class="callout red">
+        <strong>STOP — Главный стоп-фактор:</strong> Пересечение продуктовых линеек создаёт риск прямой конкуренции и утечки клиентского доступа.
+      </div>
+
+      <ul>
+        <li>Низкая чистая маржа 2025 года требует авансовой/этапной модели и лимитов дебиторской задолженности.</li>
+        <li>Публичные референсы не всегда раскрывают конечного заказчика и бюджет; подтверждать полномочия по каждому проекту.</li>
+        <li>До NDA не передавать детальные расчёты и КД.</li>
+      </ul>
+
+      <h3>Минимальный due-diligence pack</h3>
+      <ul>
+        <li>ЕГРЮЛ, устав, полномочия и структура собственности.</li>
+        <li>БФО 2023–2025 и управленческая справка по портфелю/финансированию.</li>
+        <li>Арбитраж, ФССП, банкротные и санкционные риски на дату договора.</li>
+        <li>Лицензии, СРО, ISO/QA, HSE и требования к производителю.</li>
+        <li>ТЗ/опросный лист, матрица границ, график исходных данных и change-order.</li>
+        <li>Условия оплаты, банковские гарантии, приёмка документации и лимит ответственности.</li>
+      </ul>
+    </section>
+
+    <!-- ========== 15. PLAN ========== -->
+    <section id="plan">
+      <h2 class="section-title">15. План 30–60–90 дней и KPI</h2>
+      <p class="section-lead">Последовательность действий, результаты и измеримые показатели</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Период</th>
+              <th>Действия</th>
+              <th>KPI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0–30 дней</td>
+              <td>Встреча собственник/коммерческий блок; карта пересечений; NDA</td>
+              <td>1 согласованная модель кооперации</td>
+            </tr>
+            <tr>
+              <td>31–60 дней</td>
+              <td>Совместный выбор 3 проектов; технические сессии</td>
+              <td>2 запроса исходных данных</td>
+            </tr>
+            <tr>
+              <td>61–90 дней</td>
+              <td>Пилотное ТКП и рамочное соглашение</td>
+              <td>1 совместное предложение конечному заказчику</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Обязательный комплект продавца</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Документ</th>
+              <th>Рекомендуемый объём</th>
+              <th>Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Executive one-pager</td>
+              <td>1 стр.</td>
+              <td>Решения, 3 референса, сертификаты и контакты</td>
+            </tr>
+            <tr>
+              <td>Матрица референсов</td>
+              <td>2–4 стр.</td>
+              <td>Среда, параметры, материал, год, роль и результат</td>
+            </tr>
+            <tr>
+              <td>Capability deck</td>
+              <td>8–12 слайдов</td>
+              <td>Конструкции, расчёты, QA, документация и сроки</td>
+            </tr>
+            <tr>
+              <td>Due-diligence pack</td>
+              <td>По чек-листу</td>
+              <td>Юридическая, финансовая и HSE-квалификация</td>
+            </tr>
+            <tr>
+              <td>Шаблон gap-analysis</td>
+              <td>1 таблица</td>
+              <td>Отклонения от ТЗ и сроки закрытия вопросов</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== 16. DECISION ========== -->
+    <section id="decision">
+      <h2 class="section-title">16. Итоговое решение</h2>
+      <p class="section-lead">Рекомендуемое управленческое решение и условия GO / HOLD / STOP</p>
+
+      <div class="callout green">
+        <strong>РЕШЕНИЕ:</strong> Не классический конечный заказчик, а близкий по компетенциям инжиниринговый и производственный контур; лучший сценарий — кооперация по комплектным проектам и субподряду.
+      </div>
+
+      <ul>
+        <li><strong>Статус аккаунта:</strong> B — партнёр / интегратор.</li>
+        <li><strong>Первое действие:</strong> Предложить не каталог, а матрицу разделения ответственности по 6–8 типам оборудования.</li>
+        <li><strong>Ключевой контроль риска:</strong> Пересечение продуктовых линеек создаёт риск прямой конкуренции и утечки клиентского доступа.</li>
+        <li><strong>Инженерный ресурс</strong> выделять поэтапно — только после подтверждения проекта, владельца бюджета, исходных данных и следующего коммерческого gate.</li>
+      </ul>
+    </section>
+
+    <!-- ========== 17. SOURCES ========== -->
+    <section id="sources">
+      <h2 class="section-title">17. Источники и прямые ссылки</h2>
+      <p class="section-lead">Официальные страницы, реестры, проекты, закупки и контактные подтверждения</p>
+
+      <p>Дата проверки открытых источников: <strong>22 июля 2026 года</strong>. Ссылки кликабельны. При расхождении приоритет отдаётся официальному сайту, ЕГРЮЛ/раскрытию и прямой карточке закупки; сведения агрегаторов отмечены как вторичные.</p>
+
+      <ul>
+        <li><strong>S1</strong> — Официальный сайт «Русредмет»</li>
+        <li><strong>S2</strong> — О компании и структура площадок</li>
+        <li><strong>S3</strong> — Официальные контакты</li>
+        <li><strong>S4</strong> — Услуги и полный цикл</li>
+        <li><strong>S5</strong> — Финансовый и владельческий профиль</li>
+        <li><strong>S6</strong> — Технологическое оснащение производства</li>
+        <li><strong>S7</strong> — Публичный отраслевой каталог</li>
+        <li><strong>S8</strong> — Публичный e-mail А. В. Нечаева в отраслевой статье</li>
+        <li><strong>S9</strong> — Контакты и дополнительные мобильные</li>
+        <li><strong>S10</strong> — Юридический профиль</li>
+      </ul>
+
+      <h3>Методические ограничения</h3>
+      <ul>
+        <li>Отчёт основан на открытых данных и не является юридическим, аудиторским или санкционным заключением.</li>
+        <li>Проектные стадии и роли меняются; перед коммерческим действием их следует подтвердить у компании и конечного заказчика.</li>
+        <li>Отсутствие публичного мобильного телефона не означает отсутствия контакта; это означает, что подтверждённый номер не найден.</li>
+        <li>Непубличность списка акционеров не освобождает от восстановления вероятного контура контроля, но гипотеза не должна выдаваться за установленный факт.</li>
+      </ul>
+
+      <div class="callout blue">
+        <strong>МЕТОДИКА — Правило доказательности:</strong> В отчёте отдельно отмечены официальные сведения, вторичные реестровые данные и аналитические гипотезы. Мобильные номера и персональные e-mail включены только при наличии публичного источника; их актуальность следует подтвердить перед контактом.
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Технохим · Инвестиционная аналитика · Конфиденциальный рабочий материал<br>
+      АО «ГК «РУСРЕДМЕТ» · ИНН 7807217460 · Актуальность данных: 22 июля 2026 г.
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  function onScroll() {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 100;
+      if (window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  }
+  window.addEventListener('scroll', onScroll);
+
+  // Close sidebar on mobile after click
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('open');
+    });
+  });
+</script>
+
+
+<!-- Floating back to mainpage -->
+<a href="mainpage.html" class="back-fab" title="Вернуться к списку компаний">← На главную</a>
+
+</body>
+</html>

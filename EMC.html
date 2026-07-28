@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аналитический отчёт — ООО «ЕМС» / «ЕМС-майнинг» ИНН 7801291072</title>
+  <style>
+    :root {
+      --primary: #1a365d; --primary-light: #2c5282; --accent: #c9a227;
+      --bg: #f7f8fa; --card: #ffffff; --text: #1a202c; --text-muted: #4a5568;
+      --border: #e2e8f0; --success: #276749; --warning: #c05621; --danger: #9b2c2c;
+      --sidebar-w: 280px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; }
+    .sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; background: var(--primary); color: #fff; overflow-y: auto; z-index: 1000; transition: transform 0.3s ease; box-shadow: 4px 0 20px rgba(0,0,0,0.15); }
+    .sidebar-header { padding: 24px 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .sidebar-header h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.3px; line-height: 1.4; }
+    .sidebar-header .sub { font-size: 11px; opacity: 0.7; margin-top: 6px; }
+    .nav-list { list-style: none; padding: 12px 0 40px; }
+    .nav-list a { display: block; padding: 10px 20px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px; border-left: 3px solid transparent; transition: all 0.15s; }
+    .nav-list a:hover, .nav-list a.active { background: rgba(255,255,255,0.08); color: #fff; border-left-color: var(--accent); }
+    .nav-list .nav-group { padding: 14px 20px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.5; font-weight: 600; }
+    .main { margin-left: var(--sidebar-w); min-height: 100vh; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .topbar .date { font-size: 13px; color: var(--text-muted); }
+    .topbar .badge { background: var(--primary); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 4px; font-weight: 600; }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; color: var(--text); font-family: inherit; }
+    .content { max-width: 960px; margin: 0 auto; padding: 32px 28px 80px; }
+    section { margin-bottom: 48px; scroll-margin-top: 70px; }
+    .section-title { font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 8px; padding-bottom: 10px; border-bottom: 3px solid var(--accent); display: inline-block; }
+    .section-lead { color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
+    h3 { font-size: 17px; font-weight: 600; color: var(--primary-light); margin: 28px 0 12px; }
+    h4 { font-size: 15px; font-weight: 600; color: var(--primary); margin: 20px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 8px 0 16px 22px; }
+    li { margin-bottom: 5px; }
+    strong { font-weight: 600; }
+    .rating { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+    .rating.high { background: #c6f6d5; color: var(--success); }
+    .rating.mid { background: #feebc8; color: var(--warning); }
+    .rating.low { background: #fed7d7; color: var(--danger); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--card); }
+    th { background: var(--primary); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .callout { border-left: 4px solid var(--accent); background: #fffbeb; padding: 14px 18px; margin: 16px 0; border-radius: 0 6px 6px 0; font-size: 14px; }
+    .callout.blue { border-left-color: var(--primary); background: #ebf8ff; }
+    .callout.green { border-left-color: var(--success); background: #f0fff4; }
+    .callout.red { border-left-color: var(--danger); background: #fff5f5; }
+    .priority-box { display: inline-block; background: #c6f6d5; color: var(--success); font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 6px; margin-bottom: 12px; }
+    .priority-box.critical { background: #fed7d7; color: var(--danger); }
+    .priority-box.high { background: #feebc8; color: var(--warning); }
+    .footer-note { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); text-align: center; }
+    a { color: var(--primary-light); }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-toggle { display: inline-block; }
+      .content { padding: 24px 16px 60px; }
+    }
+  
+    /* Floating back button */
+    .back-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background: var(--primary, #1a365d);
+      color: #fff !important;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none !important;
+      box-shadow: 0 4px 16px rgba(26, 54, 93, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      font-family: inherit;
+      line-height: 1.2;
+    }
+    .back-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26, 54, 93, 0.45);
+      background: var(--primary-light, #2c5282);
+      color: #fff !important;
+    }
+    .back-fab:active {
+      transform: translateY(0);
+    }
+    @media (max-width: 900px) {
+      .back-fab {
+        bottom: 16px;
+        right: 16px;
+        padding: 11px 16px;
+        font-size: 13px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1>Инвестиционно-коммерческий анализ<br>ООО «ЕМС»</h1>
+    <div class="sub">ИНН 7801291072 · Аналитический отчёт</div>
+  </div>
+  <ul class="nav-list">
+    <li class="nav-group">Обзор</li>
+    <li><a href="#summary" class="nav-link">1. Резюме для руководителя</a></li>
+    <li><a href="#profile" class="nav-link">2. Профиль и финансы</a></li>
+    <li><a href="#competencies" class="nav-link">3. Компетенции и референсы</a></li>
+    <li class="nav-group">Проект</li>
+    <li><a href="#ozernovskoe" class="nav-link">4. Опыт на Озерновском</a></li>
+    <li><a href="#status" class="nav-link">5. Статус и влияние на закупки</a></li>
+    <li><a href="#contacts" class="nav-link">6. Организационная карта</a></li>
+    <li class="nav-group">Вход</li>
+    <li><a href="#entry" class="nav-link">7. Как войти в проект</a></li>
+    <li><a href="#vendordata" class="nav-link">8. Пакет исходных данных</a></li>
+    <li><a href="#equipment" class="nav-link">9. Потенциальное оборудование</a></li>
+    <li class="nav-group">Риски и план</li>
+    <li><a href="#risks" class="nav-link">10. Риски взаимодействия</a></li>
+    <li><a href="#plan" class="nav-link">11. План 30/60/90 дней</a></li>
+  </ul>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Меню</button>
+    <div class="date">Актуальность данных: 13 июля 2026 г.</div>
+    <span class="badge">Технохим · коммерческий фокус</span>
+  </div>
+
+  <div class="content">
+
+    <section id="header" style="margin-bottom:36px;">
+      <p style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Инвестиционно-коммерческий анализ</p>
+      <h1 style="font-size:28px;color:var(--primary);line-height:1.3;margin-bottom:12px;">ООО «ЕМС» / «ЕМС-майнинг»<br><span style="font-size:18px;font-weight:500;color:var(--text-muted);">ООО «ЕМС-МАЙНИНГ» · ИНН 7801291072</span></h1>
+      <p style="font-size:15px;color:var(--text-muted);max-width:720px;">Генеральный проектировщик: компетенции, влияние на закупки и стратегия технического входа. Цель — выявить структуру принятия решений, инвестиционные проекты, закупочные контуры и точки входа для компании «Технохим».</p>
+      <div class="callout blue" style="margin-top:18px;">
+        <strong>Уровень достоверности.</strong> Факты разделены на официально подтверждённые, сведения публичных реестров и аналитические выводы. Информация о текущем назначении ЕМС и стадии сбора исходных данных/изысканий принята из задания пользователя и отдельно маркирована в тексте.
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section id="summary">
+      <h2 class="section-title">1. Резюме для руководителя</h2>
+      <p class="section-lead">Главный вывод и ключевые параметры</p>
+
+      <div class="priority-box">ТЕХНИЧЕСКИЙ ВХОД — приоритетная точка спецификации · окно исходных данных открыто</div>
+
+      <div class="callout">
+        <strong>Главный вывод.</strong> ЕМС — не просто разработчик чертежей, а наиболее влиятельная ранняя точка входа в проект. На стадии сбора исходных данных и изысканий проектировщик формирует технологические границы, нагрузки, компоновку, опросные листы и допустимые технические решения. Именно сейчас «Технохим» может попасть в проектную спецификацию до выхода закупок.
+      </div>
+
+      <ul>
+        <li>ООО «ЕМС-МАЙНИНГ» работает с 2015 года как специализированный проектный институт для открытых и подземных рудников, обогатительных и золотоизвлекательных фабрик, кучного выщелачивания и хвостового хозяйства.</li>
+        <li>Компания имеет умеренный, но устойчивый масштаб: выручка <strong>477,9 млн руб.</strong> и чистая прибыль <strong>26,4 млн руб.</strong> за 2025 год; 110 сотрудников по публичным данным.</li>
+        <li>ЕМС уже выполняло ПД по открытым горным работам, ЗИФ-2 и складу кека Озерновского проекта. Тендер 2024 года на ЗИФ-2 прямо ссылался на «ПД ЕМС».</li>
+        <li>По данным пользователя, ЕМС уже в работе по текущему заданию, выполняются сбор исходных данных и изыскания. Это оптимальное окно для передачи проектировщику опросных листов, 3D/габаритных моделей, нагрузок, utility data и бюджетных ТКП.</li>
+        <li>Нужно учитывать двойственную роль ЕМС: потенциальный партнёр-спецификатор и одновременно участник комплексного инжиниринга, который может координировать подбор и поставку оборудования совместно с другими интеграторами.</li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section id="profile">
+      <h2 class="section-title">2. Корпоративный профиль и финансы</h2>
+      <p class="section-lead">Реквизиты, участники и финансовые показатели</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Параметр</th><th>Данные</th></tr></thead>
+          <tbody>
+            <tr><td>Полное юридическое наименование</td><td>Общество с ограниченной ответственностью «ЕМС-МАЙНИНГ»</td></tr>
+            <tr><td>Сокращённое наименование</td><td>ООО «ЕМС»</td></tr>
+            <tr><td>ИНН / КПП</td><td>7801291072 / 780101001</td></tr>
+            <tr><td>ОГРН</td><td>1157847342751</td></tr>
+            <tr><td>Дата регистрации</td><td>8 октября 2015 года</td></tr>
+            <tr><td>Генеральный директор</td><td>Артём Анатольевич Романченко</td></tr>
+            <tr><td>Участники</td><td>Артём Романченко — 51%; Игорь Громенков — 49% по публичным реестровым данным</td></tr>
+            <tr><td>Уставный капитал</td><td>204 082 руб.</td></tr>
+            <tr><td>Юридический адрес</td><td>199178, Санкт-Петербург, 18-я линия В.О., д. 29, лит. З, помещение 20-Н, часть комнаты 15</td></tr>
+            <tr><td>Фактический офис</td><td>199178, Санкт-Петербург, 18-я линия В.О., д. 29, БЦ «Сенатор», корпус А, офис 201</td></tr>
+            <tr><td>Телефон / email</td><td>+7 (812) 332-29-00; info@emc-mining.ru; emc-mining.ru; офис работает 8:00–18:00</td></tr>
+            <tr><td>СРО</td><td>Публичные агрегаторы указывают присутствие в двух СРО; конкретные допуски необходимо получить у компании</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Показатель</th><th>2024</th><th>2025</th><th>Изменение / оценка</th></tr></thead>
+          <tbody>
+            <tr><td>Выручка, млн руб.</td><td>374,7</td><td><strong>477,9</strong></td><td>Рост примерно 27,5%</td></tr>
+            <tr><td>Чистая прибыль, млн руб.</td><td>20,1</td><td><strong>26,4</strong></td><td>Рост примерно 31%</td></tr>
+            <tr><td>Рентабельность по чистой прибыли</td><td>5,4%</td><td>5,5%</td><td>Стабильная проектная маржа</td></tr>
+            <tr><td>Среднесписочная численность</td><td>—</td><td>110</td><td>Средний специализированный институт</td></tr>
+            <tr><td>Налоги и взносы</td><td>—</td><td>около 139,3 млн руб.*</td><td>Публичная оценка агрегатора</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);">* Не является аудированной консолидированной информацией.</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="competencies">
+      <h2 class="section-title">3. Компетенции и референсы</h2>
+      <p class="section-lead">Направления проектирования и выборочные проекты</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Направление</th><th>Что заявляет ЕМС</th><th>Значение для проекта</th></tr></thead>
+          <tbody>
+            <tr><td>Оценка месторождений</td><td>Предпроектные исследования, оценка запасов, варианты освоения</td><td>Определяет границы инвестпроекта и производительность</td></tr>
+            <tr><td>Открытые горные работы</td><td>Проектирование карьеров, отвальных и транспортных систем</td><td>Связь с участками БАМ/Хомут и расширением добычи</td></tr>
+            <tr><td>Подземные горные работы</td><td>Проектирование подземных рудников</td><td>Не основной публичный контур Озерновского, но подтверждает глубину института</td></tr>
+            <tr><td>Обогащение и ЗИФ</td><td>Дробление, измельчение, гравитация, выщелачивание, сорбция/электролиз, реагенты</td><td>Прямое влияние на технологическое оборудование «Технохима»</td></tr>
+            <tr><td>Гидротехнические сооружения</td><td>Хвостохранилища, склады кека, водооборот</td><td>Критично для фильтрации, обезвоживания и водных систем</td></tr>
+            <tr><td>Промышленные и гражданские объекты</td><td>Производственная инфраструктура</td><td>Энергетика, воздух, отопление, вахтовые и ремонтные объекты</td></tr>
+            <tr><td>Комплексный инжиниринг</td><td>Исследование рынка оборудования, интеграция поставок, сопровождение монтажа и ПНР</td><td>ЕМС может определять shortlist производителей и комплектность</td></tr>
+            <tr><td>BIM/цифровое проектирование</td><td>BIM представлен как отдельное направление сайта</td><td>Поставщику желательно дать цифровые модели и структурированные данные</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.1. Выборочные референсы</h3>
+      <p>На официальном сайте и в презентациях присутствуют проекты Озерновское, Аметистовое, Быстринское, Вертикальное, Высочайшее, Гайский ГОК, Джеруй, Баимское, Удокан, Стойленский ГОК и другие. Наличие крупных медных, золотых и полиметаллических объектов подтверждает способность работать с комплексными фабриками, но конкретный объём участия по каждому референсу нужно подтверждать договорами и отзывами.</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="ozernovskoe">
+      <h2 class="section-title">4. Опыт на Озерновском проекте</h2>
+      <p class="section-lead">Выполненные работы, подтверждение в закупках и текущий статус</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Параметр</th><th>Данные</th></tr></thead>
+          <tbody>
+            <tr><td>Официальная карточка ЕМС</td><td>«Озерновское», производительность 0,7 млн т/год, статус «Работа выполнена»</td></tr>
+            <tr><td>Состав выполненных работ</td><td>Разработка проектной документации по открытым горным работам, ЗИФ-2 и складу кека</td></tr>
+            <tr><td>Подтверждение в закупке</td><td>Тендер №3741493 на проектирование/строительство ЗИФ-2 содержал прямую ссылку «Документация ПД ЕМС»</td></tr>
+            <tr><td>Презентации ЕМС</td><td>Указывают «Озерновская ЗИФ 0,6 млн т/год, ПД» среди проектных работ 2022–2023</td></tr>
+            <tr><td>Текущий статус по данным пользователя</td><td>ЕМС снова/продолжает работать: сбор исходных данных и инженерные изыскания</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout red">
+        <strong>Интерпретация.</strong> Официальное «работа выполнена» относится к предыдущему заданию. Новая работа может быть отдельной очередью (в том числе ЗИФ-3), корректировкой ПД, проектом участков БАМ/Хомут, расширением карьера или новой инфраструктурой. Продавать оборудование до уточнения шифра проекта рискованно: одна и та же позиция может относиться к разным технологическим режимам.
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="status">
+      <h2 class="section-title">5. Текущий статус и влияние на закупки</h2>
+      <p class="section-lead">Стадии проектирования, окно для поставщика и кто влияет внутри ЕМС</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Стадия</th><th>Решения, формируемые ЕМС</th><th>Окно для поставщика</th><th>Что передать</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Сбор исходных данных</td>
+              <td>Технологический регламент, сырьё, режимы, климат, геология, существующие сети</td>
+              <td><span class="rating high">Максимальное</span></td>
+              <td>Анкета исходных данных и перечень ограничений оборудования</td>
+            </tr>
+            <tr>
+              <td>Изыскания</td>
+              <td>Генплан, основания, вода, дороги, инженерные сети</td>
+              <td><span class="rating high">Высокое</span></td>
+              <td>Нагрузки, габариты, фундаментные задания, требования к площадкам</td>
+            </tr>
+            <tr>
+              <td>Предпроект / ОТР</td>
+              <td>Сравнение технологических схем и CAPEX/OPEX</td>
+              <td><span class="rating high">Максимальное</span></td>
+              <td>Бюджетное ТКП и вариантные решения с экономическим эффектом</td>
+            </tr>
+            <tr>
+              <td>ПД</td>
+              <td>Принципиальные схемы, спецификации, безопасность, экспертиза</td>
+              <td><span class="rating mid">Высокое, но быстро закрывается</span></td>
+              <td>Опросные листы, чертежи, паспорта, расчётные данные, материалы</td>
+            </tr>
+            <tr>
+              <td>РД / закупка</td>
+              <td>Деталировка и тендерные спецификации</td>
+              <td><span class="rating mid">Среднее/низкое</span></td>
+              <td>Подтверждение соответствия и коммерческое предложение</td>
+            </tr>
+            <tr>
+              <td>СМР/ПНР</td>
+              <td>Авторский надзор, изменения, шефмонтаж</td>
+              <td>Локальное</td>
+              <td>Решение коллизий, исполнительная документация, сервис</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.1. Кто влияет внутри проектировщика</h3>
+      <ul>
+        <li><strong>ГИП</strong> — границы проекта, график, решения по отклонениям и координация разделов.</li>
+        <li><strong>Главный технолог / отдел обогащения</strong> — схема, балансы, перечень основного оборудования.</li>
+        <li><strong>Отдел механического/технологического оборудования</strong> — опросные листы, компоновка, ремонтные зоны.</li>
+        <li><strong>Гидротехнический и водный блок</strong> — хвосты, склад кека, возврат воды, насосные и ёмкостные системы.</li>
+        <li><strong>Отдел автоматизации</strong> — КИПиА, интерфейсы, сигналы и требования к шкафам.</li>
+        <li><strong>Отдел смет/конъюнктурного анализа</strong> — бюджетные цены и сравнение производителей.</li>
+        <li><strong>Закупочная/комплексно-инжиниринговая функция</strong> — исследование рынка и координация поставок.</li>
+      </ul>
+    </section>
+
+    <!-- 6 -->
+    <section id="contacts">
+      <h2 class="section-title">6. Организационная карта контакта</h2>
+      <p class="section-lead">Адреса, телефоны, email и ключевые лица</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Параметр</th><th>Данные</th></tr></thead>
+          <tbody>
+            <tr><td>Генеральный директор</td><td>Артём Анатольевич Романченко</td></tr>
+            <tr><td>Юридический адрес</td><td>199178, Санкт-Петербург, 18-я линия В.О., д. 29, лит. З, помещение 20-Н, часть комнаты 15</td></tr>
+            <tr><td>Фактический офис</td><td>199178, Санкт-Петербург, 18-я линия В.О., д. 29, БЦ «Сенатор», корпус А, офис 201</td></tr>
+            <tr><td>Общий телефон</td><td>+7 (812) 332-29-00</td></tr>
+            <tr><td>Общий email</td><td>info@emc-mining.ru</td></tr>
+            <tr><td>Сайт и форма обращения</td><td><a href="https://emc-mining.ru/" target="_blank" rel="noopener">https://emc-mining.ru/</a>; форма обратной связи размещена в разделе «Контакты»</td></tr>
+            <tr><td>Часы работы офиса</td><td>8:00–18:00 по данным официальной контактной страницы</td></tr>
+            <tr>
+              <td>Александр Семёнович Комисарчик</td>
+              <td>+7 (812) 332-29-00, доб. 1053; komisarchik@emc-mining.ru. Публично указан как ответственное лицо по ОВОС; актуальную должность и связь с Озерновским проектом необходимо подтвердить</td>
+            </tr>
+            <tr>
+              <td>Марк Евгеньевич Слободянюк</td>
+              <td>Главный инженер проектов: +7 (812) 332-29-00, доб. 1050; +7 (981) 148-47-17; slobodjanjuk@emc-mining.ru. Контакт опубликован по другому проекту ЕМС, поэтому использовать как резервный профессиональный вход с обязательной проверкой текущей роли</td>
+            </tr>
+            <tr>
+              <td>Запрос по Озерновскому проекту</td>
+              <td>Через общий телефон/email попросить соединить с действующим ГИП, главным технологом и руководителем раздела ТХ по текущему титулу АО «СиГМА»/ЗИФ-3; сразу указать ИНН заказчика, объект и перечень оборудования</td>
+            </tr>
+            <tr>
+              <td>Рекомендуемая тема письма</td>
+              <td>«Озерновский проект / ЗИФ-3 — исходные данные производителя по ёмкостному, фильтрационному и гидроциклонному оборудованию». Это ускорит маршрутизацию письма внутри проектного института</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section id="entry">
+      <h2 class="section-title">7. Как «Технохиму» войти в проект</h2>
+      <p class="section-lead">Формулировка первого обращения и что убедит ЕМС</p>
+
+      <h3>7.1. Правильная формулировка первого обращения</h3>
+      <div class="callout green">
+        <strong>Не продавать «всё оборудование».</strong> Цель первого контакта — подтвердить текущий шифр проекта и получить перечень проектируемых позиций. Формулировка должна быть технической: «готовы предоставить исходные данные производителя и бюджетные решения по конкретным позициям для включения в ПД/РД».
+      </div>
+      <ul>
+        <li>Указать 3–5 наиболее релевантных групп: ёмкости с мешалками; пресс-фильтрация; гидроциклоны; реагентные блоки; водооборот/хвосты.</li>
+        <li>Приложить референс-лист по химическим/горно-обогатительным объектам, но не перегружать письмо общим каталогом.</li>
+        <li>Спросить, кто отвечает за технологию и оборудование по текущему объекту, а также даты выдачи опросных листов.</li>
+        <li>Предложить 45-минутную техническую сессию с разбором PFD/P&amp;ID или ведомости оборудования.</li>
+        <li>Согласовать формат vendor data: Excel/Word опросный лист, PDF GA, DWG/IFC/STEP, расчёт нагрузок и utility list.</li>
+      </ul>
+
+      <h3>7.2. Что будет убедительным для ЕМС</h3>
+      <ul>
+        <li><strong>Предсказуемая интеграция:</strong> точные габариты, массы, нагрузки, присоединения и ремонтные зоны.</li>
+        <li><strong>Вариантность:</strong> базовое решение и оптимизированная альтернатива с объяснением CAPEX/OPEX.</li>
+        <li><strong>Документируемость:</strong> расчёты, материалы, сертификаты, промышленная безопасность и экологические параметры.</li>
+        <li><strong>Логистика Камчатки:</strong> транспортабельные блоки, габариты для морской/автомобильной доставки, консервация и зимнее хранение.</li>
+        <li><strong>Сервис:</strong> шефмонтаж, ПНР, обучение, комплект ЗИП и дистанционная поддержка.</li>
+      </ul>
+    </section>
+
+    <!-- 8 -->
+    <section id="vendordata">
+      <h2 class="section-title">8. Пакет исходных данных поставщика</h2>
+      <p class="section-lead">Минимальный состав vendor data для проектировщика</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Блок данных</th><th>Минимальный состав</th><th>Зачем проектировщику</th></tr></thead>
+          <tbody>
+            <tr><td>Общая характеристика</td><td>Назначение, производительность, режим, среда, плотность, абразивность, pH</td><td>Включение в технологическую схему</td></tr>
+            <tr><td>Габариты и массы</td><td>GA, монтажная/эксплуатационная масса, центр тяжести, транспортная разбивка</td><td>Компоновка, фундаменты, ГПМ</td></tr>
+            <tr><td>Нагрузки</td><td>Статические, динамические, вибрационные, сейсмические</td><td>Строительные задания</td></tr>
+            <tr><td>Присоединения</td><td>Патрубки, фланцы, дренажи, вентиляция, кабельные вводы</td><td>P&amp;ID и трассировка</td></tr>
+            <tr><td>Utilities</td><td>Электроэнергия, вода, воздух, пар/теплоноситель, реагенты</td><td>Баланс инженерных систем</td></tr>
+            <tr><td>Материалы</td><td>Сталь, футеровка, покрытия, износные элементы</td><td>Срок службы и безопасность</td></tr>
+            <tr><td>КИПиА</td><td>Сигналы, протоколы, шкафы, блокировки, степень автоматизации</td><td>Интеграция АСУ ТП</td></tr>
+            <tr><td>Эксплуатация</td><td>Ресурс, ТО, ЗИП, время замены, ремонтные зоны</td><td>OPEX и доступность</td></tr>
+            <tr><td>Коммерция</td><td>Бюджетная цена, срок, Incoterms/доставка, гарантия</td><td>Смета и инвестиционное решение</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section id="equipment">
+      <h2 class="section-title">9. Потенциальное оборудование</h2>
+      <p class="section-lead">Позиции, актуальность и приоритет для передачи ЕМС</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Позиция</th><th>Почему актуальна</th><th>Что предложить ЕМС</th><th>Приоритет</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Ёмкости ЗИФ-3</td>
+              <td>Активный тендер №4516819</td>
+              <td>Типовые/индивидуальные аппараты, мешалки, футеровка, КИП, GA и нагрузки</td>
+              <td><span class="rating low">Критический</span></td>
+            </tr>
+            <tr>
+              <td>Пресс-фильтры</td>
+              <td>Тендер на 2000×2000, существующие XAZFQ</td>
+              <td>Комплектные фильтры, вспомогательные ёмкости, фильтрат, гидравлика, ЗИП</td>
+              <td><span class="rating low">Критический</span></td>
+            </tr>
+            <tr>
+              <td>Гидроциклоны</td>
+              <td>Закупки ЗИП WERMAX</td>
+              <td>Гидроциклонные батареи, коллекторы, футеровка, расчёт классификации</td>
+              <td><span class="rating high">Высокий</span></td>
+            </tr>
+            <tr>
+              <td>Контактные чаны</td>
+              <td>КЧТ-15 и КЧР-15 эксплуатируются</td>
+              <td>Новые чаны, мешалки/приводы, модернизация, уплотнения</td>
+              <td><span class="rating high">Высокий</span></td>
+            </tr>
+            <tr>
+              <td>Реагентное хозяйство</td>
+              <td>ЗИФ и химреагенты</td>
+              <td>Модульные приготовления/дозирования, ёмкости, насосы, вентиляция</td>
+              <td><span class="rating high">Высокий</span></td>
+            </tr>
+            <tr>
+              <td>Водооборот/хвосты</td>
+              <td>Склад кека, фильтрация, участки расширения</td>
+              <td>Сгустители, отстойники, ёмкости, насосные, фильтрация возвратной воды</td>
+              <td><span class="rating high">Высокий</span></td>
+            </tr>
+            <tr>
+              <td>Инструментальный воздух</td>
+              <td>Отдельный лот ЗИФ-2</td>
+              <td>Ресиверы, сепараторы, фильтры, охладители, модульные станции</td>
+              <td><span class="rating mid">Средне-высокий</span></td>
+            </tr>
+            <tr>
+              <td>Теплообмен/ДЭС</td>
+              <td>Автономная энергетика фабрики</td>
+              <td>Теплообменники, топливные/масляные сепараторы и ёмкости</td>
+              <td><span class="rating mid">Средний</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section id="risks">
+      <h2 class="section-title">10. Риски взаимодействия</h2>
+      <p class="section-lead">Проявления рисков и меры снижения</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Риск</th><th>Проявление</th><th>Как снизить</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Неясный шифр текущего задания</td>
+              <td>Можно предложить оборудование для неправильной очереди</td>
+              <td>Первым вопросом подтвердить титул, производительность и границы</td>
+            </tr>
+            <tr>
+              <td>Слишком общий коммерческий материал</td>
+              <td>Проектировщик не сможет использовать каталог в ПД</td>
+              <td>Давать структурированные vendor data и конкретные позиции</td>
+            </tr>
+            <tr>
+              <td>Поздний вход</td>
+              <td>Марки и параметры уже закреплены в спецификации</td>
+              <td>Работать сейчас, пока идут исходные данные и изыскания</td>
+            </tr>
+            <tr>
+              <td>ЕМС как интегратор/конкурент</td>
+              <td>Часть поставки может быть консолидирована через инжиниринговый контур</td>
+              <td>Предложить партнёрскую модель и прозрачное разделение ответственности</td>
+            </tr>
+            <tr>
+              <td>Репутационный риск изменений ПД</td>
+              <td>На объекте уже фиксировались отступления от документации</td>
+              <td>Жёсткий change management, трассируемость ревизий и согласований</td>
+            </tr>
+            <tr>
+              <td>Ограниченность ресурсов среднего института</td>
+              <td>График проекта может быть напряжённым</td>
+              <td>Снять нагрузку готовыми расчётами, моделями и быстрыми ответами</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section id="plan">
+      <h2 class="section-title">11. План 30/60/90 дней</h2>
+      <p class="section-lead">Конкретные действия и ожидаемый результат</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Срок</th><th>Действия</th><th>Результат</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>0–7 дней</strong></td>
+              <td>Контакт с ЕМС; подтверждение ГИП, шифра и перечня оборудования; передача one-page профиля</td>
+              <td>Доступ к проектной команде и календарю решений</td>
+            </tr>
+            <tr>
+              <td><strong>7–30 дней</strong></td>
+              <td>Техническая сессия; передача vendor data по 3–5 позициям; бюджетные ТКП</td>
+              <td>Включение решений в сравнение вариантов/спецификации</td>
+            </tr>
+            <tr>
+              <td><strong>30–60 дней</strong></td>
+              <td>Ответы на замечания, адаптация материалов, 3D-модели, foundation/utility data</td>
+              <td>Закрепление технической применимости</td>
+            </tr>
+            <tr>
+              <td><strong>60–90 дней</strong></td>
+              <td>Согласование опросных листов, подготовка тендерной стратегии с АО «СиГМА»</td>
+              <td>Переход от проектной работы к коммерческой процедуре</td>
+            </tr>
+            <tr>
+              <td><strong>Постоянно</strong></td>
+              <td>Мониторинг B2B-Center и изменений ПД/РД</td>
+              <td>Не пропустить закупку и повторные лоты</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout green">
+        <strong>Итог.</strong> ЕМС — ключевая ранняя точка технического входа в Озерновский проект (ЗИФ-3 / БАМ-Хомут). Окно сбора исходных данных и изысканий открыто сейчас. Для «Технохима» приоритет: передать структурированные vendor data по ёмкостям, пресс-фильтрам, гидроциклонам, контактным чанам и водообороту до закрепления марок в спецификации.
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Технохим · Инвестиционная аналитика · ООО «ЕМС-МАЙНИНГ» (ИНН 7801291072) · Актуальность: 13 июля 2026 · Конфиденциально
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  function onScroll() {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) cur = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+</script>
+
+<!-- Floating back to mainpage -->
+<a href="mainpage.html" class="back-fab" title="Вернуться к списку компаний">← На главную</a>
+
+</body>
+</html>

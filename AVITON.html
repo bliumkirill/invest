@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аналитический отчёт — ООО «АВИТОН» · ИНН 7802165433</title>
+  <style>
+    :root {
+      --primary: #1a365d; --primary-light: #2c5282; --accent: #c9a227;
+      --bg: #f7f8fa; --card: #ffffff; --text: #1a202c; --text-muted: #4a5568;
+      --border: #e2e8f0; --success: #276749; --warning: #c05621; --danger: #9b2c2c;
+      --sidebar-w: 280px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI","Roboto","Helvetica Neue",Arial,sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; }
+    .sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; background: var(--primary); color: #fff; overflow-y: auto; z-index: 1000; transition: transform .3s; box-shadow: 4px 0 20px rgba(0,0,0,.15); }
+    .sidebar-header { padding: 24px 20px 16px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .sidebar-header h1 { font-size: 15px; font-weight: 600; letter-spacing: .3px; line-height: 1.4; }
+    .sidebar-header .sub { font-size: 11px; opacity: .7; margin-top: 6px; }
+    .nav-list { list-style: none; padding: 12px 0 40px; }
+    .nav-list a { display: block; padding: 9px 20px; color: rgba(255,255,255,.85); text-decoration: none; font-size: 12.5px; border-left: 3px solid transparent; transition: all .15s; }
+    .nav-list a:hover, .nav-list a.active { background: rgba(255,255,255,.08); color: #fff; border-left-color: var(--accent); }
+    .nav-list .nav-group { padding: 14px 20px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; opacity: .5; font-weight: 600; }
+    .main { margin-left: var(--sidebar-w); min-height: 100vh; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .topbar .date { font-size: 13px; color: var(--text-muted); }
+    .topbar .badge { background: var(--primary); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 4px; font-weight: 600; }
+    .content { max-width: 960px; margin: 0 auto; padding: 32px 28px 80px; }
+    section { margin-bottom: 48px; scroll-margin-top: 70px; }
+    .section-title { font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 8px; padding-bottom: 10px; border-bottom: 3px solid var(--accent); display: inline-block; }
+    .section-lead { color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
+    h3 { font-size: 17px; font-weight: 600; color: var(--primary-light); margin: 28px 0 12px; }
+    h4 { font-size: 15px; font-weight: 600; margin: 18px 0 8px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 8px 0 16px 22px; }
+    li { margin-bottom: 5px; }
+    strong { font-weight: 600; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+    .rating { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+    .rating.high { background: #c6f6d5; color: var(--success); }
+    .rating.mid { background: #feebc8; color: var(--warning); }
+    .rating.low { background: #fed7d7; color: var(--danger); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--card); }
+    th { background: var(--primary); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .callout { border-left: 4px solid var(--accent); background: #fffbeb; padding: 14px 18px; margin: 16px 0; border-radius: 0 6px 6px 0; font-size: 14px; }
+    .callout.blue { border-left-color: var(--primary); background: #ebf8ff; }
+    .callout.green { border-left-color: var(--success); background: #f0fff4; }
+    .callout.red { border-left-color: var(--danger); background: #fff5f5; }
+    .tag { display: inline-block; background: #edf2f7; color: var(--primary); font-size: 11px; padding: 2px 8px; border-radius: 4px; margin: 2px 2px 2px 0; font-weight: 500; }
+    .acc-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+    .acc-btn { width: 100%; text-align: left; background: var(--card); border: none; padding: 14px 18px; font-size: 14px; font-weight: 600; color: var(--primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit; }
+    .acc-btn:hover { background: #f0f4f8; }
+    .acc-btn::after { content: "+"; font-size: 18px; font-weight: 400; }
+    .acc-btn.open::after { content: "−"; }
+    .acc-body { display: none; padding: 0 18px 16px; background: var(--card); }
+    .acc-body.open { display: block; }
+    a.mailto { color: var(--primary-light); text-decoration: none; }
+    a.mailto:hover { text-decoration: underline; }
+    .menu-toggle { display: none; background: var(--primary); color: #fff; border: none; padding: 10px 16px; font-size: 14px; cursor: pointer; border-radius: 6px; }
+    .footer { text-align: center; padding: 24px; color: var(--text-muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 40px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
+    .kpi-card .val { font-size: 22px; font-weight: 700; color: var(--primary); }
+    .kpi-card .lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-toggle { display: inline-block; }
+      .content { padding: 20px 16px 60px; }
+    }
+  
+    /* Floating back button */
+    .back-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background: var(--primary, #1a365d);
+      color: #fff !important;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none !important;
+      box-shadow: 0 4px 16px rgba(26, 54, 93, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      font-family: inherit;
+      line-height: 1.2;
+    }
+    .back-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26, 54, 93, 0.45);
+      background: var(--primary-light, #2c5282);
+      color: #fff !important;
+    }
+    .back-fab:active {
+      transform: translateY(0);
+    }
+    @media (max-width: 900px) {
+      .back-fab {
+        bottom: 16px;
+        right: 16px;
+        padding: 11px 16px;
+        font-size: 13px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1>ООО «АВИТОН»<br>ИНН 7802165433</h1>
+    <div class="sub">Технохим · Инвестиционная аналитика · 16.07.2026</div>
+  </div>
+  <ul class="nav-list">
+    <li class="nav-group">Обзор</li>
+    <li><a href="#summary" class="nav-link">1. Резюме</a></li>
+    <li><a href="#profile" class="nav-link">2. Корпоративный профиль</a></li>
+    <li><a href="#owners" class="nav-link">3. Собственники и руководство</a></li>
+    <li><a href="#finance" class="nav-link">4. Финансовый анализ</a></li>
+    <li><a href="#business" class="nav-link">5. Бизнес-модель</a></li>
+    <li class="nav-group">Группа и рынки</li>
+    <li><a href="#group" class="nav-link">6. Производственный контур</a></li>
+    <li><a href="#certs" class="nav-link">7. Сертификация</a></li>
+    <li><a href="#clients" class="nav-link">8. Клиенты и география</a></li>
+    <li><a href="#contracts" class="nav-link">9. Контрактная активность</a></li>
+    <li><a href="#tenders" class="nav-link">10. Актуальные тендеры</a></li>
+    <li class="nav-group">Контакты и стратегия</li>
+    <li><a href="#contacts" class="nav-link">11. Контактная карта</a></li>
+    <li><a href="#competition" class="nav-link">12. Конкурентное окружение</a></li>
+    <li><a href="#potential" class="nav-link">13. Потенциал для Технохима</a></li>
+    <li><a href="#strategy" class="nav-link">14. Стратегия входа</a></li>
+    <li><a href="#risks" class="nav-link">15. Риски и DD</a></li>
+    <li><a href="#conclusions" class="nav-link">16. Итоговые выводы</a></li>
+    <li class="nav-group">Приложения</li>
+    <li><a href="#app-a" class="nav-link">А. Реквизиты</a></li>
+    <li><a href="#app-b" class="nav-link">Б. Словарь мониторинга</a></li>
+    <li><a href="#app-c" class="nav-link">В. Источники</a></li>
+  </ul>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Меню</button>
+    <div class="date">Актуальность данных: 16 июля 2026 г. · Конфиденциально</div>
+    <span class="badge">Технохим</span>
+  </div>
+
+  <div class="content">
+
+    <!-- HEADER -->
+    <section id="header" style="margin-bottom:36px;">
+      <p style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Технохим · Инвестиционная аналитика</p>
+      <h1 style="font-size:28px;color:var(--primary);line-height:1.3;margin-bottom:12px;">Глубокий анализ<br>ООО «АВИТОН»</h1>
+      <p style="font-size:15px;color:var(--text-muted);max-width:720px;">ИНН 7802165433 · Корпоративный профиль · группа компаний · газовое и отопительное оборудование · проекты · тендеры · контакты · стратегия входа</p>
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="tag">Газораспределение</span>
+        <span class="tag">Теплоснабжение</span>
+        <span class="tag">Бренд НОРД</span>
+        <span class="tag">Pietro Fiorentini</span>
+      </div>
+    </section>
+
+    <!-- 1. SUMMARY -->
+    <section id="summary">
+      <h2 class="section-title">1. Резюме для принятия решений</h2>
+      <p>ООО «АВИТОН» — крупный прибыльный поставщик и интегратор газового, отопительного и инженерного оборудования, который сочетает торговую модель с контролируемым производственным контуром бренда «НОРД». Компания работает с 2001 года, выступает поставщиком для газораспределительных организаций, теплоснабжения, ЖКХ, промышленности и строительства, а через связанные структуры охватывает производство котлов, газорегуляторных пунктов, труб, автоматизации и строительно-монтажных работ.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="val">4,78 млрд</div><div class="lbl">Выручка 2024 г.</div></div>
+        <div class="kpi-card"><div class="val">1,45 млрд</div><div class="lbl">Чистая прибыль 2024</div></div>
+        <div class="kpi-card"><div class="val">30,4%</div><div class="lbl">Чистая рентабельность</div></div>
+        <div class="kpi-card"><div class="val">52</div><div class="lbl">Сотрудника</div></div>
+        <div class="kpi-card"><div class="val">86</div><div class="lbl">Контрактов (~1,05 млрд)</div></div>
+        <div class="kpi-card"><div class="val">25+</div><div class="lbl">Лет на рынке</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Показатель</th><th>Оценка</th></tr></thead>
+          <tbody>
+            <tr><td>Статус</td><td>Действующая компания, устойчивый операционный бизнес</td></tr>
+            <tr><td>Возраст</td><td>Более 25 лет на рынке</td></tr>
+            <tr><td>Выручка за 2024 г.</td><td>4,781 млрд руб.</td></tr>
+            <tr><td>Чистая прибыль за 2024 г.</td><td>1,452 млрд руб.</td></tr>
+            <tr><td>Чистая рентабельность</td><td>Около 30,4%</td></tr>
+            <tr><td>Численность</td><td>52 сотрудника в основном юрлице</td></tr>
+            <tr><td>Контрактный след</td><td>86 контрактов поставщика примерно на 1,052 млрд руб.</td></tr>
+            <tr><td>Ключевой рынок</td><td>Газораспределение, теплоснабжение, котельные, инженерная инфраструктура</td></tr>
+            <tr><td>Роль для «Технохима»</td><td>Потенциальный партнёр-интегратор и канал доступа к газовым/теплотехническим проектам; частично конкурент</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1.1. Главные выводы</h3>
+      <ul>
+        <li>Финансовая модель значительно сильнее типичного торгового дома: прибыльность указывает на высокую добавленную стоимость, маржинальную дистрибуцию, внутригрупповую производственную кооперацию либо существенные разовые доходы. Структуру прибыли необходимо проверять по отчётности и связанным сделкам.</li>
+        <li>Компания является не просто посредником: брендовый и производственный контур включает «НОРД», «Северную Компанию», «Петерпайп», «Авитон-Поставка», «Катион» и строительные структуры с общими собственниками/адресами.</li>
+        <li>Наиболее сильная позиция — комплектная поставка узлов газораспределения и теплоснабжения: ШРП, ГРПБ, ГРУ, регуляторы, котлы, горелки, ПЭ-трубы и фитинги, автоматика и сервис.</li>
+        <li>Сертификаты ГАЗСЕРТ на продукцию НОРД и оборудование Pietro Fiorentini создают доступ к регулируемому рынку газораспределительных организаций.</li>
+        <li>Для «Технохима» оптимален вход не с предложением стандартных ШРП/котлов, а с нестандартным оборудованием внутри комплексных проектов: фильтры, сепараторы, ёмкости, теплообменники, блочно-модульные узлы, инженерная адаптация и производство по ТЗ.</li>
+      </ul>
+    </section>
+
+    <!-- 2. PROFILE -->
+    <section id="profile">
+      <h2 class="section-title">2. Корпоративный профиль</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Параметр</th><th>Данные</th></tr></thead>
+          <tbody>
+            <tr><td>Полное наименование</td><td>Общество с ограниченной ответственностью «Авитон»</td></tr>
+            <tr><td>ИНН / КПП</td><td>7802165433 / 780201001</td></tr>
+            <tr><td>ОГРН</td><td>1037804002983</td></tr>
+            <tr><td>Дата регистрации</td><td>11 марта 2001 года</td></tr>
+            <tr><td>Уставный капитал</td><td>10 000 руб.</td></tr>
+            <tr><td>Основной ОКВЭД</td><td>46.90 — торговля оптовая неспециализированная</td></tr>
+            <tr><td>Юридический адрес</td><td>194100, Санкт-Петербург, ул. Литовская, д. 4, лит. А</td></tr>
+            <tr><td>Фактический офис</td><td>188669, Ленинградская обл., г. Мурино, ул. Кооперативная, д. 20, лит. Б</td></tr>
+            <tr><td>Склад</td><td>188669, г. Мурино, ул. Кооперативная, д. 24</td></tr>
+            <tr><td>Генеральный директор</td><td>Шебаленков Илья Геннадьевич</td></tr>
+            <tr><td>Торговая марка</td><td>«АВИТОН», зарегистрирована в 2022 году</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.1. Зарегистрированные направления деятельности</h3>
+      <ul>
+        <li>Оптовая торговля инженерным и строительным оборудованием.</li>
+        <li>Производство и передача тепловой энергии котельными.</li>
+        <li>Обеспечение работоспособности котельных и тепловых сетей.</li>
+        <li>Строительство зданий и подготовка строительных площадок.</li>
+        <li>Агентская деятельность и поставки строительных материалов.</li>
+      </ul>
+      <p>Юридический профиль шире основной торговой функции. Это позволяет компании участвовать как в поставке оборудования, так и в комплексной реализации объектов теплоснабжения и газификации, однако конкретные лицензии, СРО и допуски необходимо проверять по каждой закупке.</p>
+    </section>
+
+    <!-- 3. OWNERS -->
+    <section id="owners">
+      <h2 class="section-title">3. Собственники, руководство и управленческий контур</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Лицо</th><th>Роль и доля</th><th>Связи</th></tr></thead>
+          <tbody>
+            <tr><td>Смирнов Валерий Николаевич</td><td>Учредитель — 49%</td><td>Авитон-Поставка, Профлайн, Катион, Петерпайп и другие структуры</td></tr>
+            <tr><td>Корепина Елена Алексеевна</td><td>Учредитель — 26%</td><td>Авитон-Поставка, Профлайн, Катион, Петерпайп</td></tr>
+            <tr><td>Шебаленков Илья Геннадьевич</td><td>Генеральный директор и учредитель — 25%</td><td>НОРД, Авитон-Поставка, Профлайн, СК, Петерпайп и смежные компании</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.1. Оценка модели управления</h3>
+      <p>Три владельца сохраняют устойчивую структуру долей 49/26/25 в ряде связанных компаний. Такая модель указывает на единую предпринимательскую группу с разделением функций по юридическим лицам: продажи, снабжение, производство, трубы, автоматика, строительство и недвижимость. Операционные решения, вероятно, концентрируются у Ильи Шебаленкова, одновременно выступающего руководителем основного бизнеса и собственником производственных активов.</p>
+
+      <div class="callout blue">
+        <strong>Вопрос для проверки:</strong> Нужно запросить актуальную схему группы лиц, договоры дистрибуции и производства, а также распределение ответственности между ООО «Авитон», ООО «Авитон-Поставка», ООО «НОРД» и ООО «Северная Компания».
+      </div>
+    </section>
+
+    <!-- 4. FINANCE -->
+    <section id="finance">
+      <h2 class="section-title">4. Финансовый анализ</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Показатель 2024 г.</th><th>Значение</th><th>Интерпретация</th></tr></thead>
+          <tbody>
+            <tr><td>Выручка</td><td>4,781 млрд руб.</td><td>Существенный масштаб для отраслевого торгово-инженерного бизнеса</td></tr>
+            <tr><td>Выручка 2023 г.</td><td>5,937 млрд руб.</td><td>Снижение примерно на 19,5% год к году</td></tr>
+            <tr><td>Себестоимость продаж</td><td>3,044 млрд руб.</td><td>Валовая маржа около 36,3%</td></tr>
+            <tr><td>Валовая прибыль</td><td>1,737 млрд руб.</td><td>Высокая добавленная стоимость</td></tr>
+            <tr><td>Чистая прибыль</td><td>1,452 млрд руб.</td><td>Чистая рентабельность около 30,4%</td></tr>
+            <tr><td>Налоги за 2024 г.</td><td>Около 470 млн руб.</td><td>Значительный фискальный след</td></tr>
+            <tr><td>Численность</td><td>52 человека</td><td>Очень высокая выручка и прибыль на сотрудника</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4.1. Аналитическая интерпретация</h3>
+      <ul>
+        <li>Снижение выручки не привело к слабой прибыли: компания сохранила очень высокую маржу.</li>
+        <li>Прибыль на сотрудника превышает 27 млн руб.; это характерно для торгового дома, владеющего брендом/контрактами и передающего производство связанным компаниям.</li>
+        <li>Чистая прибыль близка к валовой прибыли, поэтому нужно проверить прочие доходы, структуру коммерческих и управленческих расходов, дивиденды и сделки со связанными сторонами.</li>
+        <li>Небольшой уставный капитал не отражает реальный масштаб бизнеса; при оценке контрагента важны чистые активы, оборотный капитал, дебиторка, запасы и банковские гарантии.</li>
+      </ul>
+
+      <h3>4.2. Документы для проверки</h3>
+      <ol>
+        <li>Бухгалтерская отчётность и пояснения за 2024–2025 годы.</li>
+        <li>Расшифровка дебиторской и кредиторской задолженности.</li>
+        <li>Обороты со связанными организациями и политика трансфертного ценообразования.</li>
+        <li>Реестр банковских гарантий, кредитных линий и залогов.</li>
+        <li>Структура запасов и незавершённых проектов.</li>
+        <li>Реестр крупнейших договоров и валовой маржи по продуктовым направлениям.</li>
+      </ol>
+    </section>
+
+    <!-- 5. BUSINESS -->
+    <section id="business">
+      <h2 class="section-title">5. Бизнес-модель и продуктовый портфель</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Направление</th><th>Продукция/услуги</th><th>Роль Авитона</th></tr></thead>
+          <tbody>
+            <tr><td>Газораспределение</td><td>ГРПБ-НОРД, ШРП-НОРД, ГРУ-НОРД</td><td>Продажи, комплектация, техническая адаптация, проектная работа</td></tr>
+            <tr><td>Регулирование газа</td><td>Pietro Fiorentini: FE, FEXS, HP100, Dival, Norval, Reval, Reflux</td><td>Дистрибуция, сертификация, локализация</td></tr>
+            <tr><td>Теплоснабжение</td><td>ТГУ-НОРД, котлы НОРД, горелки, котельное оборудование</td><td>Комплектные поставки и лизинг</td></tr>
+            <tr><td>Трубопроводы</td><td>ПЭ-трубы, фитинги, ППУ-изоляция</td><td>Поставки через Петерпайп и партнёров</td></tr>
+            <tr><td>Инженерная комплектация</td><td>Насосы, теплообменники, арматура, газовые фильтры, автоматика</td><td>Комплексная комплектация объектов</td></tr>
+            <tr><td>Цифровизация</td><td>Телеметрия, умные счётчики и программные решения Катион</td><td>Развивающееся направление</td></tr>
+            <tr><td>Строительство и монтаж</td><td>СМР, котельные и сети через связанные структуры</td><td>Проектная реализация</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.1. Сильные стороны продукта</h3>
+      <ul>
+        <li>Широкий диапазон от бытовых ГРПШ до промышленных ГРПБ и котлов мощностью до 20 МВт на основном портале НОРД; отдельный завод заявляет расширение линейки до крупной мощности.</li>
+        <li>Возможность собрать единую поставку: редуцирование газа, учёт, котлы, горелки, насосы, теплообменники, трубы, арматура и автоматика.</li>
+        <li>Наличие опросных листов, типовых технических решений, деклараций ЕАЭС и сертификатов ГАЗСЕРТ.</li>
+        <li>Собственная складская и производственная инфраструктура в Мурино и Череповце.</li>
+      </ul>
+    </section>
+
+    <!-- 6. GROUP -->
+    <section id="group">
+      <h2 class="section-title">6. Производственный и корпоративный контур группы</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Организация</th><th>Функция в контуре</th><th>Ключевые сведения</th></tr></thead>
+          <tbody>
+            <tr><td>ООО «Авитон»</td><td>Головной торгово-инженерный контур</td><td>Продажи, бренд, сертификация, контракты и клиентские отношения</td></tr>
+            <tr><td>ООО «Авитон-Поставка»</td><td>Снабжение и отдельный поставочный поток</td><td>Мурино, те же собственники; присутствует на B2B-Center и ЭТП ГПБ</td></tr>
+            <tr><td>ООО «НОРД»</td><td>Производство котлов и газового оборудования</td><td>Завод в Череповце; котлы, горелки, ГРПШ; сертификат ГАЗСЕРТ до 2029 г.</td></tr>
+            <tr><td>ООО «Северная Компания»</td><td>Исторический производитель оборудования НОРД</td><td>ШРП, ГРПБ, ГРУ, газовые фильтры; действующие сертификаты ГАЗСЕРТ</td></tr>
+            <tr><td>«Петерпайп»</td><td>Производство ПЭ-труб и ППУ-изоляции</td><td>Площадки в Санкт-Петербурге/Мурино и Боровичах</td></tr>
+            <tr><td>ООО «ПО Катион»</td><td>Автоматизация и цифровые решения</td><td>Телеметрия, счётчики и программное обеспечение</td></tr>
+            <tr><td>ООО «Профлайн» / ООО «СК»</td><td>Строительно-монтажный контур</td><td>Строительство и специализированные работы</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>6.1. Коммерческое значение структуры</h3>
+      <p>Разделение функций по юрлицам позволяет группе гибко участвовать в тендерах, локализовать производство и управлять рисками. Для поставщика или партнёра это создаёт одновременно преимущество и риск: техническое согласование может идти через «Авитон», заказ — через «Авитон-Поставка», производство — через «НОРД» или «Северную Компанию», монтаж — через отдельное строительное общество. До заключения договора необходимо установить конкретного плательщика, держателя сертификата и гаранта обязательств.</p>
+    </section>
+
+    <!-- 7. CERTS -->
+    <section id="certs">
+      <h2 class="section-title">7. Сертификация, локализация и технологические партнёры</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Объект</th><th>Статус</th><th>Срок/значение</th></tr></thead>
+          <tbody>
+            <tr><td>ГРПБ-НОРД, ШРП-НОРД, ГРУ-НОРД — ООО «НОРД»</td><td>Действующий ГАЗСЕРТ</td><td>До 06.04.2029</td></tr>
+            <tr><td>ШРП/ГРПБ/ГРУ — ООО «Северная Компания»</td><td>Действующий ГАЗСЕРТ</td><td>До 27.12.2027</td></tr>
+            <tr><td>Газовые фильтры ФГ-НОРД</td><td>Действующий ГАЗСЕРТ</td><td>До 06.10.2027</td></tr>
+            <tr><td>Регуляторы давления Pietro Fiorentini</td><td>Сертификат на ООО «Авитон»</td><td>До 16.10.2027</td></tr>
+            <tr><td>Предохранительные клапаны Pietro Fiorentini</td><td>Сертификат на ООО «Авитон»</td><td>До 16.10.2027</td></tr>
+            <tr><td>Счётчики газа Pietro Fiorentini</td><td>Сертификат на ООО «Авитон»</td><td>До 17.10.2027</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>7.1. Локализация</h3>
+      <p>Авитон не ограничивается импортом Pietro Fiorentini: наличие российских ТУ и сертификатов на компанию указывает на локализованную нормативную модель поставки. Публичные отраслевые материалы также сообщают о локализации регуляторов Dival и других моделей. Это повышает устойчивость к импортным ограничениям, но требует проверки фактической доли российского производства и доступности комплектующих.</p>
+    </section>
+
+    <!-- 8. CLIENTS -->
+    <section id="clients">
+      <h2 class="section-title">8. Клиенты, рынки и география проектов</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Сегмент</th><th>Подтверждённые/типовые заказчики</th><th>Потребность</th></tr></thead>
+          <tbody>
+            <tr><td>Газораспределительные организации</td><td>ООО «ПетербургГаз» и региональные ГРО</td><td>ГРПБ, ШРП, регуляторы, фильтры, телеметрия</td></tr>
+            <tr><td>Теплоснабжение и ЖКХ</td><td>Теплоснабжающие компании, муниципалитеты</td><td>Котельные, котлы, горелки, тепловые пункты</td></tr>
+            <tr><td>Промышленность</td><td>Производственные предприятия и индустриальные объекты</td><td>Газопотребление, котельные, реконструкция сетей</td></tr>
+            <tr><td>Строительство</td><td>Застройщики и генподрядчики</td><td>Газификация, крышные/блочные котельные, сети</td></tr>
+            <tr><td>Нефтегаз</td><td>Проекты месторождений и инфраструктуры</td><td>Регуляторы, клапаны, блочные пункты, технологическое оборудование</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>8.1. География реализованных проектов</h3>
+      <ul>
+        <li>Кировская область — Белая Холуница.</li>
+        <li>Архангельская область — Приморский район, Талаги.</li>
+        <li>Краснодарский край — Краснодар.</li>
+        <li>Омская область — Омский район, Троицкое.</li>
+        <li>Оренбург.</li>
+        <li>Московская область — посёлок Лесной.</li>
+        <li>Другие регионы России, раскрываемые в каталоге проектов компании.</li>
+      </ul>
+      <p>Публичный портфель ориентирован преимущественно на стандартные пункты редуцирования газа. Для оценки промышленного сегмента следует запросить референс-лист по объектам свыше 1 МВт, объектам ОПО и поставкам для нефтегаза/металлургии.</p>
+    </section>
+
+    <!-- 9. CONTRACTS -->
+    <section id="contracts">
+      <h2 class="section-title">9. Закупочная и контрактная активность</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Показатель</th><th>Данные</th></tr></thead>
+          <tbody>
+            <tr><td>Закупки как заказчик</td><td>Публичные закупки основного ООО практически не выявлены; снабжение может идти через связанные юрлица и прямые договоры</td></tr>
+            <tr><td>Контракты как поставщик</td><td>86 контрактов примерно на 1,052 млрд руб.</td></tr>
+            <tr><td>Крупнейший раскрытый заказчик</td><td>ООО «ПетербургГаз»: 11 договоров примерно на 710,2 млн руб.</td></tr>
+            <tr><td>Другие заказчики</td><td>ТК «Новгородская», муниципальные администрации, АО «НордЭнерго» и др.</td></tr>
+            <tr><td>РНП</td><td>Компания не числилась в реестре недобросовестных поставщиков</td></tr>
+            <tr><td>Тендерные площадки окружения</td><td>B2B-Center, ЭТП ГПБ, государственные ЭТП, отраслевые коммерческие площадки</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>9.1. Как компания получает заказы</h3>
+      <ul>
+        <li>Прямые продажи и проектная работа с газораспределительными организациями.</li>
+        <li>Государственные и муниципальные закупки котельного/газового оборудования.</li>
+        <li>Коммерческие тендеры промышленных заказчиков.</li>
+        <li>Продажи через дилеров и отраслевые ассоциации.</li>
+        <li>Комплектная поставка через связанные компании, когда основной договор оформляется не на ООО «Авитон».</li>
+      </ul>
+    </section>
+
+    <!-- 10. TENDERS -->
+    <section id="tenders">
+      <h2 class="section-title">10. Актуальные тендеры и коммерческие возможности</h2>
+      <div class="callout blue">
+        <strong>Статус:</strong> Сроки указаны по состоянию на 16 июля 2026 года. Перед подготовкой заявки необходимо открыть карточку и проверить актуальный статус/продление.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>№</th><th>Предмет</th><th>Заказчик</th><th>Срок</th><th>Оценка</th></tr></thead>
+          <tbody>
+            <tr><td>4521966</td><td>Техническое обслуживание ГРПШ и БУУРГ</td><td>АО «СИБАГРО»</td><td>20.07.2026</td><td>Сервис и запасные части; полезен для формирования сервисного предложения</td></tr>
+            <tr><td>4521256</td><td>Строительство сети газопотребления и газопровода</td><td>ООО «СЭТЗ»</td><td>24.07.2026</td><td>Потенциал поставки ШРП/ГРУ, арматуры, труб и комплексной комплектации</td></tr>
+            <tr><td>4517222</td><td>Техперевооружение сети газопотребления и наружные газопроводы</td><td>ПАО «ЧКПЗ»</td><td>16.07.2026</td><td>Промышленный объект; возможны ГРП, регуляторы, фильтры и арматура</td></tr>
+            <tr><td>32616197983 / 93674284</td><td>Поставка блочного ПГБ-150Н-2У1</td><td>Заказчик в г. Копейск</td><td>16.07.2026</td><td>Прямое совпадение с продуктовым портфелем ГРПБ</td></tr>
+            <tr><td>93595911</td><td>Поставка ГРПШ-05-2У1</td><td>Мордовия</td><td>Архив / 10.07.2026</td><td>Пример регулярного спроса на стандартные шкафные пункты</td></tr>
+            <tr><td>93585059</td><td>Технологическое оборудование для нового проекта на газоконденсатном месторождении</td><td>Новый Уренгой</td><td>20.07.2026</td><td>Высокий потенциал для комплектного предложения и кооперации с «Технохимом»</td></tr>
+            <tr><td>925939</td><td>Поставка клапанов и регуляторов давления газа в 2027 г.</td><td>ООО «РН-Уватнефтегаз»</td><td>16.07.2026</td><td>Прямое совпадение с линейкой Pietro Fiorentini</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>10.2. Постоянные каталоги мониторинга</h3>
+      <ul>
+        <li>Тендеры по ГРПШ, ГРУ и ПГБ — Ежедневная выборка профильных процедур</li>
+        <li>Тендеры на ШРП — Поставка и обслуживание шкафных пунктов</li>
+        <li>Газопроводы и газопотребление на B2B-Center — Коммерческие закупки промышленных заказчиков</li>
+        <li>Регуляторы давления на B2B-Center — Регуляторы, клапаны и пневмооборудование</li>
+        <li>Полиэтиленовые трубы — ПЭ-трубы и фитинги</li>
+      </ul>
+    </section>
+
+    <!-- 11. CONTACTS -->
+    <section id="contacts">
+      <h2 class="section-title">11. Полная контактная карта</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Контакт</th><th>Данные</th><th>Статус/назначение</th></tr></thead>
+          <tbody>
+            <tr><td>Общий федеральный телефон</td><td>8 800 505-90-43</td><td>Подтверждён официальным сайтом</td></tr>
+            <tr><td>Санкт-Петербург</td><td>+7 812 677-93-42</td><td>Отраслевые каталоги и партнёрские страницы</td></tr>
+            <tr><td>Санкт-Петербург</td><td>+7 812 677-93-45</td><td>Справочные реестры; требуется проверка</td></tr>
+            <tr><td>Санкт-Петербург / факс</td><td>+7 812 677-19-58</td><td>Исторический официальный контакт и СРО</td></tr>
+            <tr><td>Мобильный</td><td>+7 962 715-42-54</td><td>Открытый справочный источник; владелец/роль не подтверждены</td></tr>
+            <tr><td>Общая почта</td><td><a class="mailto" href="mailto:post@aviton.info">post@aviton.info</a></td><td>Подтверждена официальным сайтом</td></tr>
+            <tr><td>Контактная почта</td><td><a class="mailto" href="mailto:rogozhina@aviton.info">rogozhina@aviton.info</a></td><td>Справочный/рабочий контакт, проверить роль</td></tr>
+            <tr><td>Контактная почта</td><td><a class="mailto" href="mailto:e.terentieva@aviton.info">e.terentieva@aviton.info</a></td><td>Справочный/рабочий контакт, проверить роль</td></tr>
+            <tr><td>Контактная почта</td><td><a class="mailto" href="mailto:Tatarinova@aviton.info">Tatarinova@aviton.info</a></td><td>Исторический отраслевой реестр, актуальность проверить</td></tr>
+            <tr><td>Офис</td><td>г. Мурино, ул. Кооперативная, д. 20, лит. Б</td><td>Фактический центральный офис</td></tr>
+            <tr><td>Склад</td><td>г. Мурино, ул. Кооперативная, д. 24</td><td>Склад и производственный контур</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>11.1. Контакты производственного окружения</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Организация</th><th>Телефон / email</th><th>Назначение</th></tr></thead>
+          <tbody>
+            <tr><td>ООО «НОРД», Череповец</td><td>+7 921 128-44-91; +7 921 686-80-73; <a class="mailto" href="mailto:post@kotelnord.ru">post@kotelnord.ru</a></td><td>Отдел продаж котлов, горелок и ГРПШ</td></tr>
+            <tr><td>ООО «Авитон-Поставка»</td><td>Профиль на B2B-Center и ЭТП ГПБ</td><td>Тендерная и поставочная деятельность</td></tr>
+            <tr><td>Петерпайп</td><td>peterpipe.ru — формы контакта по площадкам</td><td>ПЭ-трубы, ППУ-изоляция и фитинги</td></tr>
+            <tr><td>Ассоциация производителей газового оборудования</td><td>asprogaz.ru — профиль участника</td><td>Отраслевой канал и подтверждение специализации</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Правило использования мобильного:</strong> Номер +7 962 715-42-54 найден в открытом справочном источнике, но не привязан к конкретному сотруднику на официальном сайте. Перед коммерческим обращением рекомендуется проверить имя через мессенджер/обратный звонок и начать с нейтрального запроса.
+      </div>
+    </section>
+
+    <!-- 12. COMPETITION -->
+    <section id="competition">
+      <h2 class="section-title">12. Конкурентное окружение</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Группа конкурентов</th><th>Примеры</th><th>Конкурентный фактор</th></tr></thead>
+          <tbody>
+            <tr><td>Производители ГРПШ/ГРПБ</td><td>Гипрониигаз, Газстрой, Арсенал и региональные заводы</td><td>Цена, сроки, наличие ГАЗСЕРТ и референсов ГРО</td></tr>
+            <tr><td>Котельные и котлы</td><td>Энтророс, Терморобот, Боринское, зарубежные/локализованные бренды</td><td>КПД, мощность, сервис, стоимость жизненного цикла</td></tr>
+            <tr><td>Регуляторы давления</td><td>Madas, Tartarini, Fisher, российские производители</td><td>Импортозамещение, склад запчастей, сертификация</td></tr>
+            <tr><td>ПЭ-трубы и фитинги</td><td>Группа Полипластик, региональные трубные заводы</td><td>Масштаб, цена сырья и логистика</td></tr>
+            <tr><td>Комплексные интеграторы</td><td>Газовые и теплотехнические инжиниринговые компании</td><td>Способность выполнить проектирование–поставка–монтаж–ПНР</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>12.1. Конкурентные преимущества Авитона</h3>
+      <ul>
+        <li>Сильная комплектность продуктового предложения.</li>
+        <li>Долгий референсный период и контракты с ГРО.</li>
+        <li>Контролируемое производство и склад.</li>
+        <li>Сертификация ГАЗСЕРТ и локализованные иностранные технологии.</li>
+        <li>Возможность финансирования/лизинга оборудования.</li>
+      </ul>
+
+      <h3>12.2. Уязвимости</h3>
+      <ul>
+        <li>Зависимость части линейки от импортных компонентов.</li>
+        <li>Сложность юридической структуры и распределения гарантий.</li>
+        <li>Снижение выручки в 2024 году.</li>
+        <li>Ограниченная публичность крупных промышленных референсов и команды.</li>
+        <li>Риск конкуренции внутри группы между старым и новым производственным юрлицом НОРД.</li>
+      </ul>
+    </section>
+
+    <!-- 13. POTENTIAL -->
+    <section id="potential">
+      <h2 class="section-title">13. Коммерческий потенциал для «Технохима»</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Направление сотрудничества</th><th>Потенциал</th><th>Что предлагать</th></tr></thead>
+          <tbody>
+            <tr><td>Нестандартное оборудование для ГРПБ и котельных</td><td><span class="rating high">Высокий</span></td><td>Сепараторы, фильтры, ёмкости, подогреватели, теплообменники, трубные пучки</td></tr>
+            <tr><td>Комплектные промышленные газовые узлы</td><td><span class="rating high">Высокий</span></td><td>Блочно-модульные установки по опросному листу, skid-пакеты, КИП и обвязка</td></tr>
+            <tr><td>Теплоутилизация и модернизация котельных</td><td><span class="rating mid">Средне-высокий</span></td><td>Экономайзеры, теплообменники, конденсационные/рекуперационные узлы</td></tr>
+            <tr><td>Нефтегазовые проекты</td><td><span class="rating high">Высокий</span></td><td>Газосепарация, фильтрация, редуцирование и подогрев газа, дренажные ёмкости</td></tr>
+            <tr><td>Производственная кооперация</td><td><span class="rating mid">Средний</span></td><td>Изготовление по чертежам Авитона/НОРД при загрузке или сложных материалах</td></tr>
+            <tr><td>Совместное участие в тендерах</td><td><span class="rating high">Высокий</span></td><td>Авитон — коммерческий интегратор; Технохим — изготовитель технологического оборудования</td></tr>
+            <tr><td>Прямая конкуренция</td><td><span class="rating mid">Средний риск</span></td><td>Блочно-модульные котельные и стандартные газовые блоки</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout green">
+        <strong>13.1. Рекомендуемая позиция:</strong> Не заходить с сообщением «мы тоже производим оборудование». Более эффективна позиция специализированного производителя для сложных частей комплектного решения: аппараты по индивидуальным параметрам, высокие давление/температура, коррозионные среды, нестандартные материалы, сжатые сроки, техническое сопровождение и выпуск полного комплекта документации.
+      </div>
+    </section>
+
+    <!-- 14. STRATEGY -->
+    <section id="strategy">
+      <h2 class="section-title">14. Стратегия коммерческого входа</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Срок</th><th>Действия</th><th>Результат</th></tr></thead>
+          <tbody>
+            <tr><td>0–30 дней</td><td>Направить короткое письмо на post@aviton.info и в отдел продаж НОРД; уточнить руководителя промышленной комплектации и главного конструктора. Передать 2–3 релевантных референса.</td><td>Выход на технического заказчика, а не общий отдел продаж</td></tr>
+            <tr><td>30–60 дней</td><td>Провести техническую встречу по нестандартным аппаратам внутри ГРПБ/котельных и нефтегазовых проектов. Предложить NDA и рамочную кооперацию.</td><td>Попадание в лист потенциальных изготовителей</td></tr>
+            <tr><td>60–90 дней</td><td>Совместно разобрать 3–5 тендеров, подготовить типовые коммерческие решения и матрицу сроков производства.</td><td>Первая совместная заявка или запрос котировки</td></tr>
+            <tr><td>90–180 дней</td><td>Закрепить поставщика договором, согласовать контроль качества, гарантию, логистику и использование референсов.</td><td>Регулярный канал продаж</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>14.1. Тема первого контакта</h3>
+      <div class="callout blue">
+        <strong>Предлагаемая формулировка:</strong><br>
+        «Технохим» готов подключаться как производственный и инженерный партнёр по нестандартному оборудованию для промышленных ГРПБ, котельных и газотехнологических объектов: фильтры, сепараторы, ёмкости, теплообменные аппараты и блочно-модульные узлы по вашему опросному листу. Предлагаем сверить текущие проекты и определить изделия, которые целесообразно передать на кооперацию.
+      </div>
+    </section>
+
+    <!-- 15. RISKS -->
+    <section id="risks">
+      <h2 class="section-title">15. Риски и due diligence</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Риск</th><th>Уровень</th><th>Проверка/мера</th></tr></thead>
+          <tbody>
+            <tr><td>Неясное распределение функций внутри группы</td><td><span class="rating low">Высокий</span></td><td>Установить договорное юрлицо, держателя ТУ/сертификата и гаранта</td></tr>
+            <tr><td>Высокая прибыльность основного ООО</td><td><span class="rating mid">Средне-высокий</span></td><td>Проверить прочие доходы, связанные сделки, дивиденды и оборотный капитал</td></tr>
+            <tr><td>Импортные компоненты Pietro Fiorentini</td><td><span class="rating mid">Средний</span></td><td>Проверить склад, запасные части, валютные и логистические условия</td></tr>
+            <tr><td>Сроки сертификатов 2027–2029</td><td><span class="rating mid">Средний</span></td><td>Контролировать переоформление и область применения сертификатов</td></tr>
+            <tr><td>Судебная активность</td><td><span class="rating mid">Средний</span></td><td>Проанализировать текущие дела, особенно споры по поставке/качеству</td></tr>
+            <tr><td>Актуальность персональных контактов</td><td><span class="rating mid">Средний</span></td><td>Подтверждать роль перед передачей коммерческой информации</td></tr>
+            <tr><td>Конкурентный конфликт с Технохимом</td><td><span class="rating mid">Средний</span></td><td>Заранее разграничить продуктовые зоны и права на заказчика</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>15.1. Пакет документов до договора</h3>
+      <ol>
+        <li>Актуальная выписка ЕГРЮЛ и структура группы.</li>
+        <li>Карточка предприятия и банковские реквизиты.</li>
+        <li>Сертификаты/декларации на конкретное оборудование.</li>
+        <li>СРО и лицензии, если договор включает работы.</li>
+        <li>Референс-лист и акты ввода в эксплуатацию.</li>
+        <li>Финансовая отчётность и справка об отсутствии задолженности.</li>
+        <li>Матрица ответственности по проектированию, изготовлению, монтажу и гарантии.</li>
+        <li>Условия использования брендов НОРД и Pietro Fiorentini.</li>
+      </ol>
+    </section>
+
+    <!-- 16. CONCLUSIONS -->
+    <section id="conclusions">
+      <h2 class="section-title">16. Итоговые выводы</h2>
+      <p>ООО «Авитон» — зрелый, масштабный и высокомаржинальный игрок российского рынка газораспределения и теплоснабжения. Его конкурентное преимущество формируется не отдельным продуктом, а экосистемой: продажи и проектная работа, собственные/связанные производства, сертифицированная линейка НОРД, импортно-локализованные регуляторы Pietro Fiorentini, трубы, автоматика, строительство и сервис.</p>
+      <ul>
+        <li>Для прямой продажи стандартного оборудования компания скорее конкурент или сильный посредник.</li>
+        <li>Для нестандартного технологического оборудования и крупных промышленных проектов — перспективный партнёр и интегратор.</li>
+        <li>Наилучший вход — через технического руководителя промышленного направления, а не через закупщика общего профиля.</li>
+        <li>Первый совместный фокус: газоконденсатные и промышленные газовые проекты, где нужны не только регуляторы, но также сепарация, фильтрация, подогрев, ёмкости и теплообмен.</li>
+        <li>Перед кооперацией необходимо юридически зафиксировать роли всех компаний группы и границы ответственности.</li>
+      </ul>
+
+      <div class="callout green">
+        <strong>Итоговый рейтинг:</strong> Коммерческая привлекательность для кооперации с «Технохимом»: <strong>84/100</strong>. Приоритет контакта: высокий. Приоритет тендерного мониторинга: высокий.
+      </div>
+    </section>
+
+    <!-- APP A -->
+    <section id="app-a">
+      <h2 class="section-title">Приложение А. Реквизиты и поисковые фразы</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+          <tbody>
+            <tr><td>ООО «Авитон»</td><td>ИНН 7802165433; ОГРН 1037804002983</td></tr>
+            <tr><td>ООО «Авитон-Поставка»</td><td>ИНН 4706048435; ОГРН 1224700007608</td></tr>
+            <tr><td>ООО «НОРД»</td><td>ИНН 3528311810; ОГРН 1203500002221</td></tr>
+            <tr><td>ООО «Северная Компания»</td><td>ИНН 7810183813</td></tr>
+            <tr><td>ООО «ПО Катион»</td><td>ИНН 4706074918</td></tr>
+            <tr><td>ООО «Профлайн»</td><td>ИНН 7841301016</td></tr>
+            <tr><td>Бренды</td><td>АВИТОН; НОРД; ГРПБ-НОРД; ШРП-НОРД; ГРУ-НОРД; ТГУ-НОРД; КН-НОРД; Петерпайп</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Поисковые фразы</h3>
+      <ul>
+        <li>«Авитон» + тендер / закупка / поставка / проект.</li>
+        <li>ГРПБ-НОРД, ШРП-НОРД, ГРУ-НОРД, ФГ-НОРД.</li>
+        <li>ПГБ, ГРПШ, ГРУ, узел редуцирования газа.</li>
+        <li>Pietro Fiorentini Dival / Reval / Reflux / Norval / FE / FEXS.</li>
+        <li>котлы НОРД, горелки НОРД, ТГУ-НОРД, блочная котельная.</li>
+        <li>ПЭ 100 ГАЗ, трубы для газопроводов, электросварные фитинги.</li>
+        <li>газовый фильтр, подогрев газа, сепаратор газа, дренажная ёмкость.</li>
+      </ul>
+    </section>
+
+    <!-- APP B -->
+    <section id="app-b">
+      <h2 class="section-title">Приложение Б. Словарь тендерного мониторинга</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Категория</th><th>Ключевые слова</th></tr></thead>
+          <tbody>
+            <tr><td>Газорегулирование</td><td>ГРПБ, ПГБ, ГРПШ, ШРП, ГРУ, редуцирование, регулятор давления газа</td></tr>
+            <tr><td>Учёт и автоматика</td><td>БУУРГ, УУГ, расходомер, счётчик газа, телеметрия, КИПиА</td></tr>
+            <tr><td>Котельные</td><td>БМК, БКУ, ТГУ, котельная, котёл водогрейный, горелка</td></tr>
+            <tr><td>Трубопроводы</td><td>ПЭ100 ГАЗ, ПНД, фитинги, цокольный ввод, НСПС</td></tr>
+            <tr><td>Технологическое оборудование</td><td>фильтр газовый, сепаратор, подогреватель газа, теплообменник, ёмкость конденсата</td></tr>
+            <tr><td>Работы</td><td>газификация, сеть газопотребления, наружный газопровод, техперевооружение, ПНР</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- APP C -->
+    <section id="app-c">
+      <h2 class="section-title">Приложение В. Источники</h2>
+      <ul>
+        <li>Официальный сайт ООО «Авитон» — Продукция и позиционирование</li>
+        <li>Контакты ООО «Авитон» — Офис, склад, телефон и email</li>
+        <li>Реализованные проекты — География поставок</li>
+        <li>ГРПБ-НОРД — Документация и сертификация</li>
+        <li>ШРП-НОРД промышленная серия — Продукт и документы</li>
+        <li>Регуляторы давления — Линейка Pietro Fiorentini</li>
+        <li>Котлы НОРД — Завод, продукция и контакты</li>
+        <li>Петерпайп — Трубы и производственные площадки</li>
+        <li>Северная Компания — дистрибьютор — Роль Авитона в комплектации</li>
+        <li>Реестр ГАЗСЕРТ — Действующие сертификаты НОРД и Pietro Fiorentini</li>
+        <li>РБК Компании — ООО «Авитон» — Корпоративный и финансовый профиль</li>
+        <li>Checko — ООО «Авитон» — Контакты и связи</li>
+        <li>Синапс — ООО «Авитон» — Контракты поставщика и заказчики</li>
+        <li>АПГО — профиль Авитона — Отраслевая специализация</li>
+        <li>СРО — архивная карточка — Исторические контакты и допуски</li>
+        <li>ООО «Авитон-Поставка» на B2B-Center — Тендерный профиль связанной компании</li>
+        <li>ГАЗСЕРТ — отраслевые сертификаты — Проверка срока и области сертификатов</li>
+      </ul>
+
+      <div class="callout red">
+        <strong>Ограничение открытых данных:</strong> Часть финансовых, контактных и договорных сведений получена из агрегаторов открытых реестров. Перед принятием юридически значимого решения необходимо запросить официальные документы и проверить данные через ФНС, Федресурс, КАД Арбитр и оригиналы сертификатов.
+      </div>
+    </section>
+
+    <div class="footer">
+      ООО «АВИТОН» · ИНН 7802165433 · Технохим · Инвестиционная аналитика<br>
+      Конфиденциально · Актуальность данных: 16 июля 2026 г.
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleAcc(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (pageYOffset >= sec.offsetTop - 100) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('open');
+    });
+  });
+</script>
+
+<!-- Floating back to mainpage -->
+<a href="mainpage.html" class="back-fab" title="Вернуться к списку компаний">← На главную</a>
+
+</body>
+</html>

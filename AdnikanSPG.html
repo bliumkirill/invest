@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аналитический отчёт — ООО «АДНИКАН СПГ» ИНН 2728000627</title>
+  <style>
+    :root {
+      --primary: #1a365d; --primary-light: #2c5282; --accent: #c9a227;
+      --bg: #f7f8fa; --card: #ffffff; --text: #1a202c; --text-muted: #4a5568;
+      --border: #e2e8f0; --success: #276749; --warning: #c05621; --danger: #9b2c2c;
+      --sidebar-w: 280px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; }
+    .sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; background: var(--primary); color: #fff; overflow-y: auto; z-index: 1000; transition: transform 0.3s ease; box-shadow: 4px 0 20px rgba(0,0,0,0.15); }
+    .sidebar-header { padding: 24px 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .sidebar-header h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.3px; line-height: 1.4; }
+    .sidebar-header .sub { font-size: 11px; opacity: 0.7; margin-top: 6px; }
+    .nav-list { list-style: none; padding: 12px 0 40px; }
+    .nav-list a { display: block; padding: 10px 20px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px; border-left: 3px solid transparent; transition: all 0.15s; }
+    .nav-list a:hover, .nav-list a.active { background: rgba(255,255,255,0.08); color: #fff; border-left-color: var(--accent); }
+    .nav-list .nav-group { padding: 14px 20px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.5; font-weight: 600; }
+    .main { margin-left: var(--sidebar-w); min-height: 100vh; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .topbar .date { font-size: 13px; color: var(--text-muted); }
+    .topbar .badge { background: var(--primary); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 4px; font-weight: 600; }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; color: var(--text); font-family: inherit; }
+    .content { max-width: 960px; margin: 0 auto; padding: 32px 28px 80px; }
+    section { margin-bottom: 48px; scroll-margin-top: 70px; }
+    .section-title { font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 8px; padding-bottom: 10px; border-bottom: 3px solid var(--accent); display: inline-block; }
+    .section-lead { color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
+    h3 { font-size: 17px; font-weight: 600; color: var(--primary-light); margin: 28px 0 12px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 8px 0 16px 22px; }
+    li { margin-bottom: 5px; }
+    strong { font-weight: 600; }
+    .rating { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+    .rating.high { background: #c6f6d5; color: var(--success); }
+    .rating.mid { background: #feebc8; color: var(--warning); }
+    .rating.low { background: #fed7d7; color: var(--danger); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--card); }
+    th { background: var(--primary); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .callout { border-left: 4px solid var(--accent); background: #fffbeb; padding: 14px 18px; margin: 16px 0; border-radius: 0 6px 6px 0; font-size: 14px; }
+    .callout.blue { border-left-color: var(--primary); background: #ebf8ff; }
+    .callout.green { border-left-color: var(--success); background: #f0fff4; }
+    .callout.red { border-left-color: var(--danger); background: #fff5f5; }
+    .priority-box { display: inline-block; background: #fed7d7; color: var(--danger); font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 6px; margin-bottom: 12px; }
+    .footer-note { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); text-align: center; }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-toggle { display: inline-block; }
+      .content { padding: 24px 16px 60px; }
+    }
+  
+    /* Floating back button */
+    .back-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background: var(--primary, #1a365d);
+      color: #fff !important;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none !important;
+      box-shadow: 0 4px 16px rgba(26, 54, 93, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      font-family: inherit;
+      line-height: 1.2;
+    }
+    .back-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26, 54, 93, 0.45);
+      background: var(--primary-light, #2c5282);
+      color: #fff !important;
+    }
+    .back-fab:active {
+      transform: translateY(0);
+    }
+    @media (max-width: 900px) {
+      .back-fab {
+        bottom: 16px;
+        right: 16px;
+        padding: 11px 16px;
+        font-size: 13px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1>Глубокий анализ<br>ООО «АДНИКАН СПГ»</h1>
+    <div class="sub">ИНН 2728000627 · Аналитический отчёт</div>
+  </div>
+  <ul class="nav-list">
+    <li class="nav-group">Обзор</li>
+    <li><a href="#summary" class="nav-link">1. Резюме для решения</a></li>
+    <li><a href="#identity" class="nav-link">2. Идентификация и профиль</a></li>
+    <li><a href="#business" class="nav-link">3. Бизнес-модель и активы</a></li>
+    <li><a href="#management" class="nav-link">4. Руководство и решения</a></li>
+    <li><a href="#ownership" class="nav-link">5. Акционеры и контур</a></li>
+    <li><a href="#finance" class="nav-link">6. Финансовая оценка</a></li>
+    <li class="nav-group">Проекты и закупки</li>
+    <li><a href="#projects" class="nav-link">7. Портфель и проекты</a></li>
+    <li><a href="#procurement" class="nav-link">8. Закупочная система</a></li>
+    <li><a href="#portfolio" class="nav-link">9. Соответствие портфеля</a></li>
+    <li class="nav-group">Коммерческий вход</li>
+    <li><a href="#entry" class="nav-link">10. Приоритетные точки входа</a></li>
+    <li><a href="#influence" class="nav-link">11. Карта влияния</a></li>
+    <li><a href="#contacts" class="nav-link">12. Контактная карта</a></li>
+    <li><a href="#scenarios" class="nav-link">13. Сценарии контакта</a></li>
+    <li class="nav-group">Риски и план</li>
+    <li><a href="#risks" class="nav-link">14. Риски и due diligence</a></li>
+    <li><a href="#plan" class="nav-link">15. План 30–60–90</a></li>
+    <li><a href="#decision" class="nav-link">16. Итоговое решение</a></li>
+    <li><a href="#sources" class="nav-link">17. Источники</a></li>
+  </ul>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Меню</button>
+    <div class="date">Актуальность данных: 22 июля 2026 г.</div>
+    <span class="badge">Технохим · коммерческий фокус</span>
+  </div>
+
+  <div class="content">
+
+    <section id="header" style="margin-bottom:36px;">
+      <p style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Инвестиционная аналитика</p>
+      <h1 style="font-size:28px;color:var(--primary);line-height:1.3;margin-bottom:12px;">Глубокий анализ<br>ООО «АДНИКАН СПГ» / ИНН 2728000627</h1>
+      <p style="font-size:15px;color:var(--text-muted);max-width:720px;">Проект малотоннажного СПГ: ресурсная база, инвестор, стоп-факторы и условный вход. Технологически профильный, но высокорисковый: запасы не подтвердились, выручка отсутствует.</p>
+    </section>
+
+    <!-- 1 -->
+    <section id="summary">
+      <h2 class="section-title">1. Резюме для принятия решения</h2>
+      <p class="section-lead">Главный вывод, коммерческий потенциал и условия успешного входа</p>
+      <div class="priority-box">КОММЕРЧЕСКИЙ ПРИОРИТЕТ C — условная ранняя возможность · Предварительная оценка 39/100</div>
+      <div class="callout">
+        <strong>ВЫВОД — Рекомендуемая квалификация аккаунта:</strong> Технологически профильный, но на текущем этапе высокорисковый проект: заявленная ресурсная база не подтвердилась по итогам разведки, выручка отсутствует.
+      </div>
+      <h3>Ключевые параметры</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Параметр</th><th>Оценка</th><th>Комментарий</th></tr></thead>
+          <tbody>
+            <tr><td>Коммерческий приоритет</td><td><span class="rating low">C — условная ранняя возможность</span></td><td>Оценка с учётом масштаба, доступности входа и проектного риска</td></tr>
+            <tr><td>Предварительный балл</td><td><strong>39/100</strong></td><td>Не является кредитным рейтингом</td></tr>
+            <tr><td>Первая модель входа</td><td>Не направлять полноценное коммерческое предложение сейчас; запросить короткое официальное обновление статуса</td><td>Начать с квалификации задачи и владельца бюджета</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Почему объект заслуживает внимания</h3>
+      <ul>
+        <li>Изначальная концепция: разработка Адниканского месторождения, мини-/малотоннажный СПГ, газификация Верхнебуреинского района и возможная ТЭЦ.</li>
+        <li>В разные годы заявлялись мощности около 48 тыс. т СПГ/год и первая очередь 6 т/ч; оценки и партнёры менялись.</li>
+        <li>Проектная компания не имеет подтверждённой операционной выручки за 2025 год и зависит от ресурсной базы, инвестора и инфраструктурных решений.</li>
+        <li><strong>Ключевой риск первого шага:</strong> критический геологический риск — официальное публичное заявление 2025 года о неподтверждённых запасах.</li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section id="identity">
+      <h2 class="section-title">2. Идентификация и юридический профиль</h2>
+      <p class="section-lead">Реквизиты, правоспособность, адреса и ограничения открытых данных</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Параметр</th><th>Сведения</th></tr></thead>
+          <tbody>
+            <tr><td>ОГРН</td><td>1212700002118</td></tr>
+            <tr><td>Регистрация</td><td>10.02.2021</td></tr>
+            <tr><td>Адрес</td><td>Хабаровский край, рп Чегдомын, ул. Нагорная, д. 4, оф. 4</td></tr>
+            <tr><td>Директор</td><td>Алексей Олегович Баранов</td></tr>
+            <tr><td>Уставный капитал</td><td>10 000 ₽</td></tr>
+            <tr><td>Профиль</td><td>Сжижение и обогащение природного газа на месте добычи</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout blue">
+        <strong>DUE DILIGENCE — Проверка перед договором:</strong> Запросить свежую выписку ЕГРЮЛ, устав, полномочия подписанта, карточку предприятия, лицензии/СРО, сведения о конечном покупателе и актуальные банковские реквизиты.
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section id="business">
+      <h2 class="section-title">3. Бизнес-модель, активы и компетенции</h2>
+      <p class="section-lead">Как компания создаёт ценность и где возникает потребность в оборудовании</p>
+      <ul>
+        <li>Изначальная концепция: разработка Адниканского месторождения, мини-/малотоннажный СПГ, газификация Верхнебуреинского района и возможная ТЭЦ.</li>
+        <li>В разные годы заявлялись мощности около 48 тыс. т СПГ/год и первая очередь 6 т/ч; оценки и партнёры менялись.</li>
+        <li>Проектная компания не имеет подтверждённой операционной выручки за 2025 год и зависит от ресурсной базы, инвестора и инфраструктурных решений.</li>
+      </ul>
+      <div class="callout">
+        <strong>Коммерческая интерпретация:</strong> Продажа должна быть привязана не к отрасли в целом, а к конкретному активу, технологическому узлу, стадии проекта и владельцу технического решения. До получения этих четырёх параметров лид остаётся неквалифицированным.
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section id="management">
+      <h2 class="section-title">4. Руководство и архитектура решений</h2>
+      <p class="section-lead">Кто принимает стратегическое, техническое, проектное и закупочное решение</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Роль</th><th>Лицо / контур</th><th>Значение</th></tr></thead>
+          <tbody>
+            <tr><td>Директор проектной компании</td><td>А. О. Баранов</td><td>Операционный контакт</td></tr>
+            <tr><td>Материнская компания</td><td>ООО «Дальгазресурс»</td><td>Лицензия и инвестиционные решения</td></tr>
+            <tr><td>Директор материнской компании</td><td>О. А. Баранов</td><td>Ключевой управленческий контур</td></tr>
+            <tr><td>Правительство Хабаровского края</td><td>Региональная поддержка / оценка проекта</td><td>Критично для инфраструктуры и инвестора</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout blue">
+        <strong>МОДЕЛЬ — Архитектура решения:</strong> Стратегический спонсор утверждает ресурс и модель кооперации; технический блок определяет применимость; проектировщик фиксирует требования; закупки проводят процедуру; эксплуатация принимает оборудование.
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="ownership">
+      <h2 class="section-title">5. Акционеры, бенефициары и корпоративный контур</h2>
+      <p class="section-lead">Установленный и вероятный контроль, связанные общества и границы достоверности</p>
+      <div class="callout">
+        <strong>СОБСТВЕННОСТЬ — Контур контроля:</strong> 100% ООО «Адникан СПГ» принадлежит ООО «Дальгазресурс» (ИНН 2710008696). Это подтверждённый непосредственный собственник проектной компании.
+      </div>
+      <ul>
+        <li>Директор ООО «Адникан СПГ» — Алексей Олегович Баранов; директор материнского ООО «Дальгазресурс» — Олег Алексеевич Баранов. Совпадение отчества/фамилии указывает на вероятный семейный управленческий контур, но не доказывает распределение долей.</li>
+        <li>У «Дальгазресурса» несколько участников-физлиц и меняющийся в агрегаторах состав. Актуальные доли конечных бенефициаров необходимо получать из свежей выписки/анкеты контрагента.</li>
+        <li>Проектная компания является SPV с минимальным капиталом и не может рассматриваться самостоятельным платёжеспособным заказчиком без инвестора, банковской гарантии или поддержки материнского общества.</li>
+      </ul>
+      <h3>Что обязательно подтвердить документально</h3>
+      <ul>
+        <li>Актуальных акционеров/участников и размеры долей.</li>
+        <li>Конечного бенефициара и лиц, имеющих право давать обязательные указания.</li>
+        <li>Полномочия конкретного юридического лица покупать оборудование и утверждать производителя.</li>
+        <li>Реестродержателя для АО и актуальность раскрытия на дату сделки.</li>
+      </ul>
+    </section>
+
+    <!-- 6 -->
+    <section id="finance">
+      <h2 class="section-title">6. Финансово-деловая оценка</h2>
+      <p class="section-lead">Масштаб, динамика и ограничения интерпретации открытой отчётности</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Показатель</th><th>2025</th><th>Вывод</th></tr></thead>
+          <tbody>
+            <tr><td>Выручка</td><td>Не отражена / отсутствует</td><td>Предоперационная стадия</td></tr>
+            <tr><td>Уставный капитал</td><td>10 тыс. ₽</td><td>Проектная SPV без собственной финансовой базы</td></tr>
+            <tr><td>Финансирование</td><td>Не подтверждено публично</td><td>Нельзя кредитовать поставку без гарантий</td></tr>
+            <tr><td>Платёжный профиль</td><td>Высокий риск</td><td>Только аванс, банковская гарантия или сильный инвестор</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout red">
+        <strong>РИСК — Финансовый вывод:</strong> Открытая отчётность используется для первичного скрининга и не заменяет анализ актуального баланса, денежных потоков, портфеля заказов, кредитных лимитов и платёжной дисциплины конкретного покупателя.
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section id="projects">
+      <h2 class="section-title">7. Портфель и активные проекты</h2>
+      <p class="section-lead">Проекты и активы, формирующие ближайшие технологические потребности</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Этап / заявление</th><th>Факт</th><th>Оценка</th></tr></thead>
+          <tbody>
+            <tr><td>Лицензия на Буреинский участок</td><td>Получена «Дальгазресурсом» в 2016; срок указывается до 2043</td><td>Подтвердить актуальность и условия</td></tr>
+            <tr><td>Возобновление работ 2023</td><td>Расконсервация и исследования скважины</td><td>Проект перешёл к проверке ресурсной базы</td></tr>
+            <tr><td>СПГ 48 тыс. т/год</td><td>Историческая концепция с иностранным интересом</td><td>Не считать действующим EPC-проектом</td></tr>
+            <tr><td>Заявление губернатора, 05.09.2025</td><td>Разведка не подтвердила запасы; инвестор не может подтвердить проект</td><td>Критический стоп-фактор</td></tr>
+            <tr><td>Поиск инвестора</td><td>Продолжается в региональной повестке</td><td>Возможность только при новой геологии/сырьевом решении</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Проверка стадии до выхода</h3>
+      <ul>
+        <li>Кто заказчик и кто финансирует проект.</li>
+        <li>Текущая стадия: концепция / FEED / ПД / РД / закупка / СМР / модернизация.</li>
+        <li>Какие позиции уже законтрактованы и когда замораживается vendor list.</li>
+        <li>Кто является проектировщиком, EPC/EPCM-подрядчиком и техническим заказчиком.</li>
+      </ul>
+    </section>
+
+    <!-- 8 -->
+    <section id="procurement">
+      <h2 class="section-title">8. Закупочная система и прямые тендерные сигналы</h2>
+      <p class="section-lead">Как попасть в процедуру и какие сигналы спроса подтверждены</p>
+      <ul>
+        <li>Устойчивого публичного закупочного контура не выявлено.</li>
+        <li>Любые запросы оборудования до подтверждения FEED, инвестора и финансирования следует квалифицировать как бюджетные оценки, а не сделку.</li>
+        <li>Необходимо получить: лицензию, отчёт по запасам, ТЭО/FEED, технологию сжижения, календарный план, источники газа, решение по площадке и финансированию.</li>
+      </ul>
+      <h3>Прямые карточки и закупочные маршруты</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Предмет / маршрут</th><th>Канал</th><th>Статус</th><th>Коммерческий сигнал</th></tr></thead>
+          <tbody>
+            <tr><td>Публичная закупочная витрина</td><td>Не выявлена</td><td>Отрицательный результат поиска</td><td>До FEED и финансирования не трактовать запросы как реальную закупку</td></tr>
+            <tr><td>Статус ресурсной базы</td><td>Заявление 05.09.2025</td><td>Критический официальный/публичный сигнал</td><td>Запасы не подтвердились; требуется новая сырьевая концепция</td></tr>
+            <tr><td>История возобновления проекта</td><td>2023</td><td>Отраслевой источник</td><td>Параметры считать историческими до подтверждения</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section id="portfolio">
+      <h2 class="section-title">9. Соответствие продуктового портфеля «Технохима»</h2>
+      <p class="section-lead">Продуктовые группы, приоритет и доказательства, необходимые заказчику</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Направление</th><th>Технологический потенциал</th><th>Коммерческий статус</th></tr></thead>
+          <tbody>
+            <tr><td>Блочно-модульная установка СПГ</td><td><span class="rating high">Очень высокий</span></td><td>Заморожен до подтверждения сырья</td></tr>
+            <tr><td>Сепарация и фильтрация газа</td><td><span class="rating high">Высокий</span></td><td>Только после состава газа</td></tr>
+            <tr><td>Теплообменное / криогенное</td><td><span class="rating high">Высокий</span></td><td>Потребуются лицензионные данные</td></tr>
+            <tr><td>МПУ / факельная система</td><td><span class="rating high">Высокий</span></td><td>Обязательны для безопасности</td></tr>
+            <tr><td>Емкостное оборудование</td><td><span class="rating high">Высокий</span></td><td>Хранение СПГ/конденсата; высокий нормативный порог</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>ПРИОРИТЕТ — Правило предложения:</strong> В первый контакт выносить не весь каталог, а 3–4 наиболее доказуемых решения с близкими средами, параметрами, материалами, сертификацией и референсами.
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section id="entry">
+      <h2 class="section-title">10. Приоритетные точки входа</h2>
+      <p class="section-lead">Конкретные коммерческие действия и логика выбора первого проекта</p>
+      <ol>
+        <li>Не направлять полноценное коммерческое предложение сейчас; запросить короткое официальное обновление статуса.</li>
+        <li>Условие продолжения: подтверждённая ресурсная база или альтернативный источник газа, инвестор, FEED и площадка.</li>
+        <li>Можно предложить бесплатную 30-минутную квалификационную сессию и перечень исходных данных для предварительной оценки.</li>
+        <li>Любая инженерная работа после первичного скрининга — платная и по авансу.</li>
+      </ol>
+      <h3>Квалификационные вопросы</h3>
+      <ul>
+        <li>Какой объект и технологический узел рассматриваются?</li>
+        <li>Кто выпускает опросный лист и утверждает аналог?</li>
+        <li>Кто покупатель по договору и источник финансирования?</li>
+        <li>Каков срок замораживания исходных данных и поставки?</li>
+        <li>Какие сертификаты, референсы и формат vendor-data обязательны?</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section id="influence">
+      <h2 class="section-title">11. Карта влияния и ролей</h2>
+      <p class="section-lead">Интересы участников, влияние на выбор и сообщение для каждой роли</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Роль</th><th>Лицо / контур</th><th>Практическое значение</th><th>Влияние</th><th>Сообщение</th></tr></thead>
+          <tbody>
+            <tr><td>Директор проектной компании</td><td>А. О. Баранов</td><td>Операционный контакт</td><td><span class="rating high">Очень высокое</span></td><td>Техническая применимость, референсы, сроки и документация</td></tr>
+            <tr><td>Материнская компания</td><td>ООО «Дальгазресурс»</td><td>Лицензия и инвестиционные решения</td><td><span class="rating mid">Высокое</span></td><td>Риски, экономика и ценность для проекта</td></tr>
+            <tr><td>Директор материнской компании</td><td>О. А. Баранов</td><td>Ключевой управленческий контур</td><td><span class="rating mid">Высокое</span></td><td>Риски, экономика и ценность для проекта</td></tr>
+            <tr><td>Правительство Хабаровского края</td><td>Региональная поддержка / оценка проекта</td><td>Критично для инфраструктуры и инвестора</td><td><span class="rating mid">Высокое</span></td><td>Риски, экономика и ценность для проекта</td></tr>
+            <tr><td>Эксплуатация / конечная площадка</td><td>Главный инженер и служба надёжности конкретного актива</td><td>Подтверждает ремонтопригодность и принимает оборудование</td><td><span class="rating mid">Высокое</span></td><td>TCO, ЗИП, сервис, обучение</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout blue">
+        <strong>ВОПРОСЫ — Ключевая неизвестная:</strong> Нужно установить, кто формирует ТЗ, кто утверждает производителя, кто проводит закупку и кто принимает оборудование. Эти роли часто принадлежат разным организациям.
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section id="contacts">
+      <h2 class="section-title">12. Контактная карта</h2>
+      <p class="section-lead">Официальные каналы, публичные мобильные и персональные деловые контакты</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Контакт</th><th>Канал</th><th>Назначение</th><th>Актуальность / доверие</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Директор ООО «Адникан СПГ»</td><td>Алексей Олегович Баранов</td><td>Операционный и договорный контур SPV</td><td>Высокая — ЕГРЮЛ</td><td>Публичный телефон/e-mail не найден</td></tr>
+            <tr><td>Юридический адрес SPV</td><td>682030, Хабаровский край, рп Чегдомын, ул. Нагорная, д. 4, офис 4</td><td>Официальная корреспонденция</td><td>Высокая — ЕГРЮЛ</td><td>Рекомендуется заказное письмо с дублированием через материнскую компанию</td></tr>
+            <tr><td>Материнская компания</td><td>ООО «Дальгазресурс», ИНН 2710008696; офис 3 по тому же адресу</td><td>Собственник, лицензия и инвестиционный контур</td><td>Высокая — реестры</td><td>Основной адресат запроса статуса</td></tr>
+            <tr><td>Директор «Дальгазресурса»</td><td>Олег Алексеевич Баранов</td><td>Лицензионный и инвестиционный контур</td><td>Высокая — ЕГРЮЛ</td><td>Публичный полный номер не подтверждён</td></tr>
+            <tr><td>Частично опубликованный мобильный</td><td>8 (937) 229-••-••</td><td>Связан агрегатором с «Дальгазресурсом»</td><td>Низкая для практического использования</td><td>Номер неполный; не восстанавливать и не угадывать</td></tr>
+            <tr><td>Публичные телефон/e-mail SPV</td><td>Отсутствуют в ЕГРЮЛ и надёжных открытых источниках</td><td>Результат отдельного поиска</td><td>Высокая уверенность</td><td>Использовать официальную корреспонденцию и запрос через региональный инвестконтур</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>КОНТАКТЫ — Правило использования контактов:</strong> Публичный мобильный или персональный e-mail допустимо использовать только для деловой маршрутизации по релевантному контексту. Номера со средней достоверностью сначала подтверждать через официальный канал.
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section id="scenarios">
+      <h2 class="section-title">13. Сценарии первого контакта</h2>
+      <p class="section-lead">Звонок, письмо, техническая сессия и фиксация следующего шага</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Сценарий</th><th>Формулировка / действие</th><th>Целевой результат</th></tr></thead>
+          <tbody>
+            <tr><td>Звонок в официальный канал</td><td>Коротко назвать «Технохим», предмет — блочно-модульная установка СПГ, попросить соединить с владельцем технической потребности/закупки.</td><td>Получить ФИО, роль, e-mail и название проекта; не проводить полную презентацию через приёмную.</td></tr>
+            <tr><td>Письмо закупкам/снабжению</td><td>Тема: «Блочно-модульная установка СПГ для проектов ООО «АДНИКАН СПГ» — квалификация изготовителя и техническая сессия».</td><td>Приложить 1–2 страницы: релевантные референсы, параметры, сертификаты, сроки и контакты инженера.</td></tr>
+            <tr><td>Техническая сессия 30–45 минут</td><td>Разобрать 2–3 узла по рабочим средам, параметрам, материалам, документации и границам ответственности.</td><td>Добиться опросного листа, перечня незаконтрактованных позиций или маршрута включения в vendor list.</td></tr>
+            <tr><td>Следующий шаг</td><td>Не направлять полноценное коммерческое предложение сейчас; запросить короткое официальное обновление статуса.</td><td>Зафиксировать владельца действия, срок и критерий прохождения следующего gate.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Короткий текст первого письма</h3>
+      <div class="callout blue">
+        <strong>ШАБЛОН — Тема: профильное оборудование — квалификация изготовителя и техническая сессия</strong><br><br>
+        Коллеги, добрый день. Компания «Технохим» проектирует и изготавливает технологическое оборудование для нефтегазовых, химических и энергетических производств. Просим маршрутизировать обращение владельцу технической потребности по проектам ООО «АДНИКАН СПГ». Готовы на короткой сессии показать релевантные референсы, параметры, материалы, документацию и сроки; после подтверждения задачи направим предметный qualification pack.
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section id="risks">
+      <h2 class="section-title">14. Риски и due diligence</h2>
+      <p class="section-lead">Коммерческие, корпоративные, проектные и договорные риски</p>
+      <div class="callout red">
+        <strong>STOP — Главный стоп-фактор:</strong> Критический геологический риск: официальное публичное заявление 2025 года о неподтверждённых запасах.
+      </div>
+      <ul>
+        <li>Нет операционной выручки и публично подтверждённого финансирования.</li>
+        <li>Исторические параметры мощности и инвестиций противоречат друг другу и устарели.</li>
+        <li>Удалённая площадка, железнодорожная/энергетическая инфраструктура, криогенная безопасность и экспортная логистика увеличивают CAPEX.</li>
+        <li>Высокий риск потратить инженерный ресурс на проект, который не дойдёт до FID.</li>
+      </ul>
+      <h3>Минимальный due-diligence pack</h3>
+      <ul>
+        <li>ЕГРЮЛ, устав, полномочия и структура собственности.</li>
+        <li>БФО 2023–2025 и управленческая справка по портфелю/финансированию.</li>
+        <li>Арбитраж, ФССП, банкротные и санкционные риски на дату договора.</li>
+        <li>Лицензии, СРО, ISO/QA, HSE и требования к производителю.</li>
+        <li>ТЗ/опросный лист, матрица границ, график исходных данных и change-order.</li>
+        <li>Условия оплаты, банковские гарантии, приёмка документации и лимит ответственности.</li>
+      </ul>
+    </section>
+
+    <!-- 15 -->
+    <section id="plan">
+      <h2 class="section-title">15. План 30–60–90 дней и KPI</h2>
+      <p class="section-lead">Последовательность действий, результаты и измеримые показатели</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Период</th><th>Действия</th><th>KPI / стоп-критерий</th></tr></thead>
+          <tbody>
+            <tr><td>0–30 дней</td><td>Официальный запрос статуса и 10 исходных документов</td><td>Получены геология, инвестор, FEED; иначе стоп</td></tr>
+            <tr><td>31–60 дней</td><td>Только при прохождении gate: техсессия и ROM-оценка</td><td>Подписанный NDA и платное задание</td></tr>
+            <tr><td>61–90 дней</td><td>ПредFEED/ТКП по отдельному пакету</td><td>Аванс и гарантия финансирования</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Обязательный комплект продавца</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Документ</th><th>Рекомендуемый объём</th><th>Назначение</th></tr></thead>
+          <tbody>
+            <tr><td>Executive one-pager</td><td>1 стр.</td><td>Решения, 3 референса, сертификаты и контакты</td></tr>
+            <tr><td>Матрица референсов</td><td>2–4 стр.</td><td>Среда, параметры, материал, год, роль и результат</td></tr>
+            <tr><td>Capability deck</td><td>8–12 слайдов</td><td>Конструкции, расчёты, QA, документация и сроки</td></tr>
+            <tr><td>Due-diligence pack</td><td>По чек-листу</td><td>Юридическая, финансовая и HSE-квалификация</td></tr>
+            <tr><td>Шаблон gap-analysis</td><td>1 таблица</td><td>Отклонения от ТЗ и сроки закрытия вопросов</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section id="decision">
+      <h2 class="section-title">16. Итоговое решение</h2>
+      <p class="section-lead">Рекомендуемое управленческое решение и условия GO / HOLD / STOP</p>
+      <div class="callout green">
+        <strong>РЕШЕНИЕ:</strong> Технологически профильный, но на текущем этапе высокорисковый проект: заявленная ресурсная база не подтвердилась по итогам разведки, выручка отсутствует.
+      </div>
+      <ul>
+        <li><strong>Статус аккаунта:</strong> C — условная ранняя возможность.</li>
+        <li><strong>Первое действие:</strong> Не направлять полноценное коммерческое предложение сейчас; запросить короткое официальное обновление статуса.</li>
+        <li><strong>Ключевой контроль риска:</strong> Критический геологический риск: официальное публичное заявление 2025 года о неподтверждённых запасах.</li>
+        <li><strong>Инженерный ресурс</strong> выделять поэтапно — только после подтверждения проекта, владельца бюджета, исходных данных и следующего коммерческого gate.</li>
+      </ul>
+    </section>
+
+    <!-- 17 -->
+    <section id="sources">
+      <h2 class="section-title">17. Источники и прямые ссылки</h2>
+      <p class="section-lead">Официальные страницы, реестры, проекты, закупки и контактные подтверждения</p>
+      <p>Дата проверки открытых источников: <strong>22 июля 2026 года</strong>. При расхождении приоритет отдаётся официальному сайту, ЕГРЮЛ/раскрытию и прямой карточке закупки; сведения агрегаторов отмечены как вторичные.</p>
+      <ul>
+        <li><strong>S1</strong> — Профиль ООО «Адникан СПГ»</li>
+        <li><strong>S2</strong> — Материнская компания и доля 100%</li>
+        <li><strong>S3</strong> — История лицензии и месторождения</li>
+        <li><strong>S4</strong> — Возобновление разработки и параметры</li>
+        <li><strong>S5</strong> — Критический статус запасов, 05.09.2025</li>
+        <li><strong>S6</strong> — Региональный проект 2023</li>
+        <li><strong>S7</strong> — Финансовый профиль</li>
+        <li><strong>S8</strong> — Профиль и отсутствие контактов в ЕГРЮЛ</li>
+        <li><strong>S9</strong> — Профиль ООО «Дальгазресурс»</li>
+        <li><strong>S10</strong> — Частично опубликованный мобильный материнской компании</li>
+      </ul>
+      <h3>Методические ограничения</h3>
+      <ul>
+        <li>Отчёт основан на открытых данных и не является юридическим, аудиторским или санкционным заключением.</li>
+        <li>Проектные стадии и роли меняются; перед коммерческим действием их следует подтвердить у компании и конечного заказчика.</li>
+        <li>Отсутствие публичного мобильного телефона не означает отсутствия контакта; это означает, что подтверждённый номер не найден.</li>
+        <li>Непубличность списка акционеров не освобождает от восстановления вероятного контура контроля, но гипотеза не должна выдаваться за установленный факт.</li>
+      </ul>
+      <div class="callout blue">
+        <strong>МЕТОДИКА — Правило доказательности:</strong> В отчёте отдельно отмечены официальные сведения, вторичные реестровые данные и аналитические гипотезы. Мобильные номера и персональные e-mail включены только при наличии публичного источника; их актуальность следует подтвердить перед контактом.
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Технохим · Инвестиционная аналитика · Конфиденциальный рабочий материал<br>
+      ООО «АДНИКАН СПГ» · ИНН 2728000627 · Актуальность данных: 22 июля 2026 г.
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  function onScroll() {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 100;
+      if (window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  }
+  window.addEventListener('scroll', onScroll);
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('open');
+    });
+  });
+</script>
+
+<!-- Floating back to mainpage -->
+<a href="mainpage.html" class="back-fab" title="Вернуться к списку компаний">← На главную</a>
+
+</body>
+</html>
